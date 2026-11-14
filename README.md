@@ -1,16 +1,16 @@
-# Can heart rate and breathing tell how a video made you feel?
+# Do unpleasant videos slow down the heart?
 
 **Neuro-AI Hackathon 2026 · Team 01 (Multimodal AI) · Vivien Strudel**
 
 ## The question
 
-Heart rate and breathing can be measured with cheap, simple sensors (a chest strap, a watch).
-EEG needs a 64-electrode cap and a lab.
+> **Do unpleasant videos slow down the heart more than calm videos?**
+> Secondary: **do activating videos change the breathing rate?**
 
-So we ask:
+We use only heart rate (ECG) and breathing, because they can be measured with simple, cheap sensors (a chest strap, a watch).
 
-> **Can heart rate and breathing alone tell whether a 10-second video activated someone?**
-> And if not, what information do they carry?
+**Short answer: yes.** With an unpleasant video (fear, disgust, anger), heart rate drops **1.1 bpm more** than with a calm video (relaxation, neutral) — 95% CI 0.9 to 1.3 bpm, p < 0.001, 337 participants. Pleasant and activating videos (joy, excitement) make breathing slow down **0.4 breaths/min less** than calm videos (p < 0.001).
+But the effect is too small to be seen in one person watching one video.
 
 ## Data
 
@@ -27,13 +27,43 @@ So we ask:
    - a beat-quality score (share of plausible beat-to-beat intervals).
 2. **Quality control** (`analysis.py`). Trials removed if: beat quality < 95%, heart rate outside 40–180 bpm, breathing rate outside 4–40 breaths/min, missing rating, or session with fewer than 20 trials.
 3. **Features**, all relative to the 3 s before the video: mean heart-rate change, deepest deceleration (1–7 s), late change (6–10 s), breathing-rate change, breathing-amplitude ratio.
-4. **Prediction**: high vs low arousal (split at each session's own median, because people use the scale differently). Logistic regression. **Always tested on participants never seen in training** (5-fold GroupKFold by participant). 95% confidence intervals by bootstrap over participants.
-5. **Baselines**: chance (AUC 0.5) and a **video-only reference** — predicting from how activating the same video was for the training participants, with no physiology at all.
-6. **Physiology**: average heart-rate curves by type of video; within-person correlations; video-level correlations (each video averaged over ~100 people); a control for breathing.
+4. **Main question**: for each participant, mean heart-rate and breathing change for unpleasant (fear, disgust, anger), pleasant & activating (joy, excitement) and calm (relaxation, neutral) videos; differences between types, averaged over participants (t-test, 95% CI).
+5. **Check — prediction**: high vs low arousal (split at each session's own median, because people use the scale differently). Logistic regression. **Always tested on participants never seen in training** (5-fold GroupKFold by participant). 95% confidence intervals by bootstrap over participants.
+6. **Baselines**: chance (AUC 0.5) and a **video-only reference** — predicting from how activating the same video was for the training participants, with no physiology at all.
+7. **Physiology**: average heart-rate curves by type of video; within-person correlations; video-level correlations (each video averaged over ~100 people); a control for breathing.
 
 ## Results
 
-### 1. One person, one video: heart rate and breathing do not predict arousal
+### Main answer: unpleasant videos slow the heart more
+
+Each participant is compared with himself (mean change during seconds 1–10 vs the 3 s before the video), then differences are averaged over 337 participants.
+
+| Comparison | Heart rate | Breathing rate |
+|---|---|---|
+| Unpleasant − calm | **−1.08 bpm** [−1.29, −0.86], p < 0.001 | +0.07 /min [−0.11, 0.25], n.s. |
+| Unpleasant − pleasant & activating | **−0.72 bpm** [−0.94, −0.50], p < 0.001 | −0.29 /min [−0.46, −0.12], p < 0.001 |
+| Pleasant & activating − calm | −0.36 bpm [−0.59, −0.13], p = 0.003 | **+0.36 /min** [0.17, 0.55], p < 0.001 |
+
+So it is not "strong emotion" that slows the heart most: it is **unpleasantness**. Breathing, on the other hand, reacts to **pleasant activation**.
+
+### The heart-rate curve: why the heart slows down
+
+![heart rate curve](results/fig1_heart_rate_curve.png)
+
+After video onset, heart rate drops by 1.5–3 bpm. This is the **orienting response**: attention to a new stimulus, with vagal (parasympathetic) slowing of the heart.
+The drop is larger for unpleasant videos (fear, disgust, anger). This fits the **defense cascade model** (Lang, Bradley & Cuthbert, 1997): in front of a threat that cannot be escaped — here, a seated participant watching a screen — the body freezes and observes, with **fear bradycardia**. Greater deceleration for unpleasant than for pleasant or neutral pictures was reported by Bradley, Codispoti, Cuthbert & Lang (2001); we find the same pattern with 10-second videos in 337 people.
+
+### Video level: heart follows pleasantness, breathing follows activation
+
+![video level](results/fig2_video_level.png)
+
+Averaged per video (246 videos with ≥ 30 viewers):
+- deeper heart-rate deceleration ↔ **more unpleasant** videos (Spearman ρ = +0.31, p < 0.001);
+- smaller drop in breathing rate ↔ **more activating** videos (ρ = +0.32, p < 0.001), while breathing is not related to pleasantness (ρ = +0.03, n.s.).
+
+Within each person the same directions are found, but the effects are tiny (median ρ ≈ 0.05; p < 0.001 across 337 participants). This explains check 1: **the information exists, but it is too weak to read in one person over 10 seconds; it only appears when averaging over many people.**
+
+### Check 1. Is the effect big enough to read one person? No
 
 ![prediction](results/fig3_prediction_auc.png)
 
@@ -47,24 +77,7 @@ So we ask:
 
 Physiology is at chance level. The video-only reference shows that the ratings are **not** noise: people mostly agree on which videos are activating. The weak point is the signal, not the labels.
 
-### 2. Heart rate slows down after every video — more when the video is unpleasant
-
-![heart rate curve](results/fig1_heart_rate_curve.png)
-
-After video onset, heart rate drops by 1.5–3 bpm. This is the **orienting response**: attention to a new stimulus, with vagal (parasympathetic) slowing of the heart.
-The drop is larger for unpleasant videos (fear, disgust, anger). This fits the **defense cascade model** (Lang, Bradley & Cuthbert, 1997): in front of a threat that cannot be escaped — here, a seated participant watching a screen — the body freezes and observes, with **fear bradycardia**. Greater deceleration for unpleasant than for pleasant or neutral pictures was reported by Bradley, Codispoti, Cuthbert & Lang (2001); we find the same pattern with 10-second videos in 337 people.
-
-### 3. Heart follows pleasantness, breathing follows activation
-
-![video level](results/fig2_video_level.png)
-
-Averaged per video (246 videos with ≥ 30 viewers):
-- deeper heart-rate deceleration ↔ **more unpleasant** videos (Spearman ρ = +0.31, p < 0.001);
-- smaller drop in breathing rate ↔ **more activating** videos (ρ = +0.32, p < 0.001), while breathing is not related to pleasantness (ρ = +0.03, n.s.).
-
-Within each person the same directions are found, but the effects are tiny (median ρ ≈ 0.05; p < 0.001 across 337 participants). This explains result 1: **the information exists, but it is too weak to read in one person over 10 seconds; it only appears when averaging over many people.**
-
-### Control: is the heart effect just breathing?
+### Check 2. Is the heart effect just breathing? No
 
 Breathing changes heart rate mechanically (respiratory sinus arrhythmia), so we controlled for it.
 - Within each person, the link between unpleasantness and deceleration is **unchanged** after removing the effect of breathing (median ρ = 0.053, p < 0.001).
@@ -83,6 +96,13 @@ So the deceleration has **two additive sources**: breathing, and the emotional r
 ## Take-home message
 
 Heart rate and breathing carry real emotional information — the heart tracks unpleasantness (freezing), breathing tracks activation — **but the effect is far too small to read one person's emotion from one short event**. A simple cardio sensor measures trends across time and across groups, not an instantaneous emotional state.
+
+## Why it matters for HABS
+
+- **Panels, not individuals.** Content testing (HABS Insights) works on panels. At group level, a simple chest strap already ranks videos by unpleasantness (heart) and by activation (breathing).
+- **Scaling.** It tells which questions cheap sensors can answer, and where EEG and multimodal recordings are needed: reading one person, in real time.
+- **No over-promising.** Heart rate alone cannot give an individual emotional state over 10 seconds.
+- **Dataset validation.** A classic psychophysiology effect (Bradley et al., 2001) is replicated in the HABS data: the recordings measure what they should.
 
 ## Reproduce
 

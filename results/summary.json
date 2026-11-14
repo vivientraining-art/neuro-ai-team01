@@ -10,6 +10,56 @@
     "participants_kept": 337,
     "sessions_kept": 559
   },
+  "main_question_contrasts": {
+    "d_hr_1_10: unpleasant - calm": {
+      "difference": -1.075891279994532,
+      "ci95_low": -1.2900565519074387,
+      "ci95_high": -0.8617260080816251,
+      "unit": "bpm",
+      "p_ttest": 2.8999506752581186e-20,
+      "n": 337
+    },
+    "d_hr_1_10: unpleasant - pleasant_activating": {
+      "difference": -0.7182950866722053,
+      "ci95_low": -0.9381322475073565,
+      "ci95_high": -0.49845792583705417,
+      "unit": "bpm",
+      "p_ttest": 5.098611619018384e-10,
+      "n": 337
+    },
+    "d_hr_1_10: pleasant_activating - calm": {
+      "difference": -0.35759619332232656,
+      "ci95_low": -0.590156559428845,
+      "ci95_high": -0.12503582721580805,
+      "unit": "bpm",
+      "p_ttest": 0.0027761465929332066,
+      "n": 337
+    },
+    "d_rsp_rate: unpleasant - calm": {
+      "difference": 0.0658177439297368,
+      "ci95_low": -0.11463170484610982,
+      "ci95_high": 0.24626719270558342,
+      "unit": "breaths/min",
+      "p_ttest": 0.47516907416348814,
+      "n": 337
+    },
+    "d_rsp_rate: unpleasant - pleasant_activating": {
+      "difference": -0.29157122763418186,
+      "ci95_low": -0.4622416254301681,
+      "ci95_high": -0.12090082983819558,
+      "unit": "breaths/min",
+      "p_ttest": 0.0009049034553315057,
+      "n": 337
+    },
+    "d_rsp_rate: pleasant_activating - calm": {
+      "difference": 0.35738897156391874,
+      "ci95_low": 0.16833664348253832,
+      "ci95_high": 0.5464412996452992,
+      "unit": "breaths/min",
+      "p_ttest": 0.00024687705807123706,
+      "n": 337
+    }
+  },
   "mean_curve_bpm": {
     "0": {
       "chr_-3": -0.975,

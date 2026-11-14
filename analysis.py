@@ -72,6 +72,29 @@ def within_person_spearman(t, feature, rating):
     return {"median_rho": float(r.median()), "p_wilcoxon": float(stats.wilcoxon(r).pvalue), "n": int(len(r))}
 
 
+# ----------------------------------------------------------------- 2b. main question: increase or decrease?
+VIDEO_TYPES = {"calm": ["relaxation", "neutre"],
+               "pleasant_activating": ["joie", "excitation"],
+               "unpleasant": ["peur", "degout", "colere"]}
+
+
+def contrasts(t: pd.DataFrame) -> dict:
+    """Main question. Each participant is compared with himself: mean change for one type of video
+    minus mean change for another type. Then the differences are averaged over participants."""
+    t = t.assign(video_type=t.emotion_label_meta.map({e: k for k, v in VIDEO_TYPES.items() for e in v}),
+                 d_hr_1_10=t[["c" + f"hr_{k:+d}" for k in range(1, 10)]].mean(axis=1))
+    out = {}
+    for metric, unit in [("d_hr_1_10", "bpm"), ("d_rsp_rate", "breaths/min")]:
+        pp = t.groupby(["participant_id", "video_type"])[metric].mean().unstack()
+        for a, b in [("unpleasant", "calm"), ("unpleasant", "pleasant_activating"), ("pleasant_activating", "calm")]:
+            d = (pp[a] - pp[b]).dropna()
+            ci = 1.96 * d.std() / np.sqrt(len(d))
+            out[f"{metric}: {a} - {b}"] = {"difference": float(d.mean()), "ci95_low": float(d.mean() - ci),
+                                           "ci95_high": float(d.mean() + ci), "unit": unit,
+                                           "p_ttest": float(stats.ttest_1samp(d, 0).pvalue), "n": int(len(d))}
+    return out
+
+
 # ----------------------------------------------------------------- 3. prediction
 def zscore_within(t, cols):
     return t.groupby("participant_id")[cols].transform(lambda s: (s - s.mean()) / (s.std() + 1e-9))
@@ -240,7 +263,8 @@ def run(trials_csv: Path, out: Path) -> dict:
     t = add_features(t)
 
     summary = {"cleaning": log}
-    summary["mean_curve_bpm"] = t.groupby("high_arousal")[["c" + c for c in HR]].mean().round(3).to_dict("index")
+    summary["main_question_contrasts"] = contrasts(t)
+    summary["mean_curve_bpm"] =t.groupby("high_arousal")[["c" + c for c in HR]].mean().round(3).to_dict("index")
     summary["within_person"] = {f"{f}_vs_{r}": within_person_spearman(t, f, r)
                                 for f in ["d_hr_mean", "d_hr_min", "d_hr_late", "d_rsp_rate", "r_rsp_amp"]
                                 for r in ["valence_meta", "arousal_meta"]}
