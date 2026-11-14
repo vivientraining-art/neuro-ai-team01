@@ -28,7 +28,7 @@ FS = 1000                       # sampling rate of ECG and respiration (Hz)
 PRE_S = 3                       # seconds before onset used as baseline (preparation screen)
 RESP_PRE_S = 5                  # breathing needs a longer baseline: one breath is ~3-4 s
 VIDEO_S = 10                    # video duration
-MAX_FILES = int(os.environ.get("MAX_FILES", "5"))   # first test: 5 files. Then put "0" = all files
+MAX_FILES = int(os.environ.get("MAX_FILES", "0"))   # 0 = all files (put "5" for a quick test)
 WORKERS = int(os.environ.get("WORKERS", str(min(32, os.cpu_count() or 1))))
 
 
