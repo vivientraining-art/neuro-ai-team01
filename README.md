@@ -1,121 +1,112 @@
-# HABS Neuro-AI Hackathon
+# Can heart rate and breathing tell how a video made you feel?
 
-**Build advanced AI models on real EEG data and contribute to the next generation of neurotechnology.**
+**Neuro-AI Hackathon 2026 · Team 01 (Multimodal AI) · Vivien Strudel**
 
-Université Paris-Saclay · 2–30 November 2026 · [hackathon.habs.ai](https://hackathon.habs.ai/)
+## The question
 
-You write `process.py`. Run it on your own machine against data you download, or
-send it to one of our H100s when you want one. **The GPU is optional** — a lot of
-good work in this hackathon will never need it.
+Heart rate and breathing can be measured with cheap, simple sensors (a chest strap, a watch).
+EEG needs a 64-electrode cap and a lab.
 
----
+So we ask:
 
-## 0 · Three accounts
+> **Can heart rate and breathing alone tell whether a 10-second video activated someone?**
+> And if not, what information do they carry?
 
-All free, all quick. Make them before anything else.
+## Data
 
-|   |   |
-| - | - |
-| [**GitHub**](https://github.com/signup) | Your team's code lives here, and it is what a GPU run is authorised against. |
-| [**Hugging Face**](https://huggingface.co/join) | Where you download the dataset from. |
-| **Slack** | Mentors, announcements, and where your team key comes back. We email you the invitation — there is no public join link. |
+- HABS multimodal dataset, `emotion-video` task, all available recordings (read on the HABS platform at `/data`).
+- Signals used: **ECG** (1 kHz) and **respiration belt** (1 kHz). No EEG, no skin conductance, no eye tracking.
+- Labels: the participant's own ratings after each video: **arousal** (1 = calm, 9 = very activated) and **valence** (1 = unpleasant, 9 = pleasant), taken from the session metadata.
+- After quality control: **27,204 trials, 337 participants, 559 sessions** (from 29,474 extracted trials; every exclusion rule is counted in `results/summary.json`).
 
-## 1 · Setup, once
+## Method
 
-|   |   |
-| - | - |
-| **Copy this repo** | **Use this template** → *Create a new repository*. Call it anything, public or private. |
-| **Join Slack** | Accept the invitation we email you. Mentors, announcements and everyone else are there. Nothing to find: if it has not arrived, ask us. |
-| **DM `@HABS Bot` your repo** | Send your repo link, or `your-name/your-repo`. One message per team. Your **team key** and **results link** come back in that DM. Tell us even if you never plan to use a GPU: it is also how we know where your results belong. |
-| **Paste the key** | In [`.github/workflows/submit.yml`](.github/workflows/submit.yml), replace `PASTE-YOUR-TEAM-KEY-HERE`, keeping the quotes. Only needed for GPU runs. |
+1. **Extraction** (`process.py`). For each video trial:
+   - heart rate second by second, from 3 s before to 10 s after video onset (R-peak detection with NeuroKit2);
+   - breathing rate and breathing amplitude, 5 s before vs during the video;
+   - a beat-quality score (share of plausible beat-to-beat intervals).
+2. **Quality control** (`analysis.py`). Trials removed if: beat quality < 95%, heart rate outside 40–180 bpm, breathing rate outside 4–40 breaths/min, missing rating, or session with fewer than 20 trials.
+3. **Features**, all relative to the 3 s before the video: mean heart-rate change, deepest deceleration (1–7 s), late change (6–10 s), breathing-rate change, breathing-amplitude ratio.
+4. **Prediction**: high vs low arousal (split at each session's own median, because people use the scale differently). Logistic regression. **Always tested on participants never seen in training** (5-fold GroupKFold by participant). 95% confidence intervals by bootstrap over participants.
+5. **Baselines**: chance (AUC 0.5) and a **video-only reference** — predicting from how activating the same video was for the training participants, with no physiology at all.
+6. **Physiology**: average heart-rate curves by type of video; within-person correlations; video-level correlations (each video averaged over ~100 people); a control for breathing.
 
-> **Do not rename or move the repository afterwards.** Your key is bound to its exact
-> address, so renaming it silently breaks GPU runs. If you must, tell `@HABS Bot` and
-> we will issue a new key.
+## Results
 
-## 2 · The data
+### 1. One person, one video: heart rate and breathing do not predict arousal
 
-📖 **[DATASET.md](DATASET.md)** — 355 participants, three tasks, EEG with ECG, skin
-conductance, respiration, gaze and pupil size, plus trial labels.
-**Read it before you write anything.**
+![prediction](results/fig3_prediction_auc.png)
 
-|   |   |
-| - | - |
-| [`sample/`](sample) | P001, day 1 — already here. Enough to write code against. |
-| [🤗 the full dataset](https://huggingface.co/datasets/HABSteam/multimodal-eeg-emotion) | Pull what you want onto your own machine: one file, one folder, or all 351 GB. |
-| `/data` | The whole dataset, mounted read-only on the GPU. Nothing to download. |
+| Model | AUC [95% CI] |
+|---|---|
+| Heart (mean change) | 0.50 [0.50–0.51] |
+| Heart (curve shape) | 0.50 [0.49–0.51] |
+| Breathing | 0.52 [0.51–0.53] |
+| Heart + breathing | 0.51 [0.51–0.52] |
+| **Video only (no physiology)** | **0.73 [0.72–0.75]** |
 
-Access is per person. Open the dataset page with a Hugging Face account, accept
-the terms, and HABS approves your request — so ask early, not the night before.
+Physiology is at chance level. The video-only reference shows that the ratings are **not** noise: people mostly agree on which videos are activating. The weak point is the signal, not the labels.
+
+### 2. Heart rate slows down after every video — more when the video is unpleasant
+
+![heart rate curve](results/fig1_heart_rate_curve.png)
+
+After video onset, heart rate drops by 1.5–3 bpm. This is the **orienting response**: attention to a new stimulus, with vagal (parasympathetic) slowing of the heart.
+The drop is larger for unpleasant videos (fear, disgust, anger). This fits the **defense cascade model** (Lang, Bradley & Cuthbert, 1997): in front of a threat that cannot be escaped — here, a seated participant watching a screen — the body freezes and observes, with **fear bradycardia**. Greater deceleration for unpleasant than for pleasant or neutral pictures was reported by Bradley, Codispoti, Cuthbert & Lang (2001); we find the same pattern with 10-second videos in 337 people.
+
+### 3. Heart follows pleasantness, breathing follows activation
+
+![video level](results/fig2_video_level.png)
+
+Averaged per video (246 videos with ≥ 30 viewers):
+- deeper heart-rate deceleration ↔ **more unpleasant** videos (Spearman ρ = +0.31, p < 0.001);
+- smaller drop in breathing rate ↔ **more activating** videos (ρ = +0.32, p < 0.001), while breathing is not related to pleasantness (ρ = +0.03, n.s.).
+
+Within each person the same directions are found, but the effects are tiny (median ρ ≈ 0.05; p < 0.001 across 337 participants). This explains result 1: **the information exists, but it is too weak to read in one person over 10 seconds; it only appears when averaging over many people.**
+
+### Control: is the heart effect just breathing?
+
+Breathing changes heart rate mechanically (respiratory sinus arrhythmia), so we controlled for it.
+- Within each person, the link between unpleasantness and deceleration is **unchanged** after removing the effect of breathing (median ρ = 0.053, p < 0.001).
+- At video level, breathing explains a large part of the deceleration (standardized β = 0.40 for breathing-rate change), but valence stays significant (β = 0.14, p = 0.03).
+
+So the deceleration has **two additive sources**: breathing, and the emotional reaction itself.
+
+## Limits
+
+- 10-second windows are short for cardiac measures; heart-rate variability was not used for this reason.
+- Ratings were taken after each video and once per video; they may not reflect the moment-to-moment state.
+- The laboratory context (seated, passive viewing) favours freezing. In real life, when one can act, fear usually **accelerates** the heart.
+- Skin conductance — usually the best marker of arousal — was deliberately not used, to stay with signals a simple wearable can record.
+- Participant IDs may not be unique people across cohorts (dataset documentation); this could slightly inflate the number of independent participants.
+
+## Take-home message
+
+Heart rate and breathing carry real emotional information — the heart tracks unpleasantness (freezing), breathing tracks activation — **but the effect is far too small to read one person's emotion from one short event**. A simple cardio sensor measures trends across time and across groups, not an instantaneous emotional state.
+
+## Reproduce
 
 ```bash
-pip install huggingface_hub && hf auth login
-
-hf download HABSteam/multimodal-eeg-emotion --repo-type dataset --local-dir ./data \
-    --include "CURATED/P001/*"                 # one participant
-#   --include "CURATED/*/*resting-state*"      # one task, everyone
-#   --include "*.csv"                          # the tables only
-#   (no --include)                             # everything, 351 GB
-```
-
-This download is for working on your own machine. A GPU run needs none of it —
-`/data` is already mounted there.
-
-## 3 · Your code
-
-[`process.py`](process.py) is the only file you have to change.
-
-```python
-def process(data_dir: Path, out_dir: Path) -> None:
-```
-
-We call it once. `data_dir` is the dataset root, read-only and identical for every
-team. Everything you write into `out_dir` is kept and is yours.
-
-Put dependencies in [`requirements.txt`](requirements.txt) — CUDA and PyTorch are
-already in the image. For examples and setup instructions, see the
-[starting notebooks](starting_notebooks/README.md).
-
-## 4 · Run it on your machine
-
-This is the normal way to work, and for many projects it is the only way you need.
-
-```bash
+# On the HABS platform: Actions -> HABS -> Run workflow
+#   process.py extracts trials.csv from /data, then analysis.py writes out/results/
+# Locally, from trials.csv:
 pip install -r requirements.txt
-pip install "habs-hack[storage] @ git+https://github.com/HABS-BRAIN/habs-hack@main"
-
-habs run --data ./sample --out ./out
+python analysis.py trials.csv results/
 ```
 
-Same contract, no queue. Worth doing before every submission.
+| File | Role |
+|---|---|
+| `process.py` | Extraction: heart rate and breathing per trial → `trials.csv`, then calls the analysis |
+| `analysis.py` | Cleaning, statistics, prediction, figures → `results/` |
+| `results/summary.json` | Every number in this README |
 
-## 5 · Run it on a GPU — optional
+## Use of AI tools
 
-Only if your work needs one: heavy training, or the whole 351 GB at once. Everything
-else belongs on your own machine, where the loop is faster anyway.
+The code was written with the help of an AI assistant (Claude). The research question, the physiological interpretation and all choices were reviewed and are owned by the author.
 
-**Actions** → **HABS** → **Run workflow**. That is the submission — pushing does not
-spend GPU time, so commit as often as you like. Jobs share a pool of H100s with every
-other team.
+## References
 
-|   |   |   |
-| - | - | - |
-| **build your image** | red here means `requirements.txt` | seconds |
-| **run on a GPU** | red here means your code; the log is your own output | minutes to an hour |
-
-
-## 6 · Your results
-
-Open them with your **results link**:
-
-- **[Azure Storage Explorer](https://azure.microsoft.com/products/storage/storage-explorer)**
-  → *Connect to a resource* → *Blob container* → *SAS URL* → paste.
-  `out/` holds a folder per job, `logs/` the full output.
-- or `export HABS_SAS='<your link>'`, then `habs status` · `habs watch` · `habs ls` ·
-  `habs logs` · `habs get`.
-
----
-
-**Stuck?** Contact your mentor on Slack.
-
-Good luck!
+- Lang, P. J., Bradley, M. M., & Cuthbert, B. N. (1997). Motivated attention: Affect, activation, and action. In *Attention and orienting*.
+- Bradley, M. M., Codispoti, M., Cuthbert, B. N., & Lang, P. J. (2001). Emotion and motivation I: Defensive and appetitive reactions in picture processing. *Emotion*, 1(3), 276–298.
+- Roelofs, K. (2017). Freeze for action: neurobiological mechanisms in animal and human freezing. *Phil. Trans. R. Soc. B*, 372.
+- Makowski, D. et al. (2021). NeuroKit2: A Python toolbox for neurophysiological signal processing. *Behavior Research Methods*.

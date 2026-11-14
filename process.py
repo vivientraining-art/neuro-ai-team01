@@ -7,7 +7,9 @@ Step 1 (this file): for every emotion-video trial, extract
   - simple signal-quality checks
 and write one row per trial in trials.csv.
 
-Analysis (models, figures) happens later, on your own machine, from trials.csv.
+Step 2 (analysis.py, called at the end): cleaning, statistics, models and figures,
+written to out/results/. The same analysis can be re-run locally:
+    python analysis.py trials.csv results/
 """
 
 import json
@@ -132,11 +134,16 @@ def process(data_dir: Path, out_dir: Path) -> None:
                 pd.DataFrame(rows).to_csv(out_dir / "trials_partial.csv", index=False)
 
     trials = pd.DataFrame(rows)
-    labels_file = data_dir / "labels_train.csv"
-    if labels_file.exists() and len(trials):
-        labels = pd.read_csv(labels_file, na_values=["TESTSUBJECT"])
-        labels.to_csv(out_dir / "labels_train.csv", index=False)  # keep a copy next to the results
+    # Ratings come from the session metadata (arousal_score, valence_score). Where the trial can be
+    # matched to labels_train.csv the two agree (r = 0.9995); the marker join itself is not reliable.
     trials.to_csv(out_dir / "trials.csv", index=False)
     pd.DataFrame(errors).to_csv(out_dir / "errors.csv", index=False)
     print(f"wrote trials.csv: {len(trials)} trials from {len(files) - len(errors)} recordings, "
           f"{len(errors)} errors", flush=True)
+
+    # Step 2: analysis (skipped on the sample, which has no emotion-video recordings)
+    if len(trials) and trials["participant_id"].nunique() >= 20:
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from analysis import run
+        run(out_dir / "trials.csv", out_dir / "results")
