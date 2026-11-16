@@ -58,7 +58,9 @@ def add_features(t: pd.DataFrame) -> pd.DataFrame:
     t["d_rsp_rate"] = t.rsp_rate_video - t.rsp_rate_pre
     t["r_rsp_amp"] = np.log(t.rsp_amp_video / t.rsp_amp_pre)
     # high vs low arousal, relative to each session's own median (people use the scale differently)
+    t["d_hr_1_10"] = curve[[f"hr_{k:+d}" for k in range(1, 10)]].mean(axis=1)   # main heart-rate measure
     t["high_arousal"] = (t.arousal_meta > t.groupby("session").arousal_meta.transform("median")).astype(int)
+    t["low_valence"] = (t.valence_meta < t.groupby("session").valence_meta.transform("median")).astype(int)
     for c in HR:
         t["c" + c] = curve[c]
     return t
@@ -81,8 +83,7 @@ VIDEO_TYPES = {"calm": ["relaxation", "neutre"],
 def contrasts(t: pd.DataFrame) -> dict:
     """Main question. Each participant is compared with himself: mean change for one type of video
     minus mean change for another type. Then the differences are averaged over participants."""
-    t = t.assign(video_type=t.emotion_label_meta.map({e: k for k, v in VIDEO_TYPES.items() for e in v}),
-                 d_hr_1_10=t[["c" + f"hr_{k:+d}" for k in range(1, 10)]].mean(axis=1))
+    t = t.assign(video_type=t.emotion_label_meta.map({e: k for k, v in VIDEO_TYPES.items() for e in v}))
     out = {}
     for metric, unit in [("d_hr_1_10", "bpm"), ("d_rsp_rate", "breaths/min")]:
         pp = t.groupby(["participant_id", "video_type"])[metric].mean().unstack()
@@ -95,20 +96,67 @@ def contrasts(t: pd.DataFrame) -> dict:
     return out
 
 
+# ----------------------------------------------------------------- 2c. digging into valence
+VALENCE_BINS = [0, 2.5, 4.5, 5.5, 7.5, 9]
+VALENCE_LABELS = ["1-2", "3-4", "5", "6-7", "8-9"]
+
+
+def valence_analysis(t: pd.DataFrame) -> dict:
+    """How heart rate and breathing change with the valence rating (1 = unpleasant, 9 = pleasant)."""
+    import statsmodels.formula.api as smf
+    out = {}
+    t = t.assign(vbin=pd.cut(t.valence_meta, VALENCE_BINS, labels=VALENCE_LABELS))
+    # (a) dose-response: each participant centred on his own mean, then averaged per valence level
+    dose = {}
+    for f in ["d_hr_1_10", "d_rsp_rate"]:
+        c = t[f] - t.groupby("participant_id")[f].transform("mean")
+        pp = c.groupby([t.participant_id, t.vbin], observed=True).mean().unstack()
+        dose[f] = {k: {"mean": float(pp[k].mean()), "ci95": float(1.96 * pp[k].std() / np.sqrt(pp[k].count()))}
+                   for k in VALENCE_LABELS}
+    out["dose_response_vs_own_mean"] = dose
+    # (b) mixed models: one intercept per participant; effect of +1 point of valence and of arousal
+    models = {"d_hr_1_10 ~ valence + arousal": "d_hr_1_10 ~ valence_meta + arousal_meta",
+              "d_hr_1_10 ~ valence + arousal + breathing": "d_hr_1_10 ~ valence_meta + arousal_meta + d_rsp_rate + r_rsp_amp",
+              "d_rsp_rate ~ valence + arousal": "d_rsp_rate ~ valence_meta + arousal_meta"}
+    out["mixed_models"] = {}
+    for name, formula in models.items():
+        m = smf.mixedlm(formula, t, groups=t.participant_id).fit()
+        out["mixed_models"][name] = {k: {"coef_per_point": float(m.params[k]), "p": float(m.pvalues[k])}
+                                     for k in m.params.index if k not in ("Intercept", "Group Var")}
+    # (c) time course: second by second, slope of heart-rate change on valence inside each participant
+    tc = []
+    for k in range(-3, 10):
+        col = f"chr_{k:+d}"
+        sl = t.groupby("participant_id").apply(
+            lambda g: np.polyfit(g.valence_meta, g[col], 1)[0] if g.valence_meta.std() > 0 else np.nan,
+            include_groups=False).dropna()
+        tc.append({"second": k, "slope_bpm_per_point": float(sl.mean()),
+                   "ci95": float(1.96 * sl.std() / np.sqrt(len(sl))), "p": float(stats.ttest_1samp(sl, 0).pvalue)})
+    out["time_course"] = tc
+    # (d) valence x arousal: is it valence or intensity?
+    q = t.assign(V=np.where(t.valence_meta < 5, "unpleasant", "pleasant"),
+                 A=np.where(t.arousal_meta >= 5, "high_arousal", "low_arousal"))
+    pp = q.groupby(["participant_id", "V", "A"]).d_hr_1_10.mean().unstack([1, 2])
+    out["valence_x_arousal_bpm"] = {f"{v}/{a}": {"mean": float(pp[(v, a)].mean()),
+                                                 "ci95": float(1.96 * pp[(v, a)].std() / np.sqrt(pp[(v, a)].count())),
+                                                 "n": int(pp[(v, a)].count())} for v, a in pp.columns}
+    return out
+
+
 # ----------------------------------------------------------------- 3. prediction
 def zscore_within(t, cols):
     return t.groupby("participant_id")[cols].transform(lambda s: (s - s.mean()) / (s.std() + 1e-9))
 
 
-def predict(t: pd.DataFrame) -> pd.DataFrame:
-    """High vs low arousal, always tested on participants never seen in training (GroupKFold)."""
+def predict(t: pd.DataFrame, target: str = "high_arousal") -> pd.DataFrame:
+    """High vs low arousal (or low vs high valence), always tested on participants never seen in training (GroupKFold)."""
     feature_sets = {
         "heart (mean)": ["d_hr_mean"],
         "heart (curve shape)": ["d_hr_mean", "d_hr_min", "d_hr_late"],
         "breathing": ["d_rsp_rate", "r_rsp_amp"],
         "heart + breathing": ["d_hr_mean", "d_hr_min", "d_hr_late", "d_rsp_rate", "r_rsp_amp"],
     }
-    y, groups = t.high_arousal.to_numpy(), t.participant_id.to_numpy()
+    y, groups = t[target].to_numpy(), t.participant_id.to_numpy()
     folds = list(GroupKFold(n_splits=5).split(t, y, groups))
     preds = {}
     for name, cols in feature_sets.items():
@@ -121,7 +169,7 @@ def predict(t: pd.DataFrame) -> pd.DataFrame:
     # reference without physiology: how activating was this video for the training participants?
     p = np.zeros(len(t))
     for tr, te in folds:
-        video_mean = t.iloc[tr].groupby("video").high_arousal.mean()
+        video_mean = t.iloc[tr].groupby("video")[target].mean()
         p[te] = t.iloc[te].video.map(video_mean).fillna(y[tr].mean()).to_numpy()
     preds["video only (no physiology)"] = p
 
@@ -137,7 +185,7 @@ def predict(t: pd.DataFrame) -> pd.DataFrame:
         lo, hi = np.percentile(boots, [2.5, 97.5])
         rows.append({"model": name, "auc": roc_auc_score(y, p), "ci_low": lo, "ci_high": hi})
     per = t.assign(p=preds["heart + breathing"]).groupby("participant_id").apply(
-        lambda d: roc_auc_score(d.high_arousal, d.p) if d.high_arousal.nunique() == 2 else np.nan,
+        lambda d: roc_auc_score(d[target], d.p) if d[target].nunique() == 2 else np.nan,
         include_groups=False).dropna()
     return pd.DataFrame(rows), per
 
@@ -239,21 +287,63 @@ def figures(t, v, auc, out):
              color=T2, fontsize=8)
     plt.tight_layout(rect=(0, 0.04, 1, 1)); plt.savefig(out / "fig2_video_level.png", dpi=130); plt.close()
 
-    # Figure 3: prediction
-    a = auc.iloc[::-1].reset_index(drop=True)
-    fig, ax = plt.subplots(figsize=(9.5, 4.3))
-    y = np.arange(len(a))
-    ax.set_axisbelow(True)
-    ax.barh(y, a.auc - 0.5, left=0.5, height=.55, color=[T2 if "video" in m else COLORS[0] for m in a.model])
-    ax.errorbar(a.auc, y, xerr=[a.auc - a.ci_low, a.ci_high - a.auc], fmt="none", ecolor=T1, lw=1, capsize=3)
-    for yi, val, hi in zip(y, a.auc, a.ci_high):
-        ax.text(hi + 0.006, yi, f"{val:.2f}", va="center", color=T1, fontsize=10)
-    ax.set_yticks(y, [m[0].upper() + m[1:] for m in a.model]); ax.set_ylim(-0.9, len(a) - 0.5)
-    ax.axvline(0.5, color=T1, lw=1); ax.text(0.502, -0.75, "chance", color=T2, fontsize=9)
-    ax.set_xlim(0.48, 0.8); ax.grid(axis="y", visible=False)
-    ax.set_xlabel("AUC on participants never seen in training (0.5 = chance, 1 = perfect)")
-    ax.set_title("Guessing high vs low arousal for one person and one video", loc="left")
+    # Figure 3: prediction, valence and arousal side by side
+    fig, axs = plt.subplots(1, 2, figsize=(13, 4.3), sharey=True)
+    for ax, (key, title) in zip(axs, [("valence", "Low vs high VALENCE"), ("arousal", "High vs low AROUSAL")]):
+        a = auc[key].iloc[::-1].reset_index(drop=True)
+        y = np.arange(len(a))
+        ax.set_axisbelow(True)
+        ax.barh(y, a.auc - 0.5, left=0.5, height=.55, color=[T2 if "video" in m else COLORS[0] for m in a.model])
+        ax.errorbar(a.auc, y, xerr=[a.auc - a.ci_low, a.ci_high - a.auc], fmt="none", ecolor=T1, lw=1, capsize=3)
+        for yi, val, hi in zip(y, a.auc, a.ci_high):
+            ax.text(min(hi + 0.006, 0.93), yi, f"{val:.2f}", va="center", color=T1, fontsize=10)
+        ax.set_yticks(y, [m[0].upper() + m[1:] for m in a.model]); ax.set_ylim(-0.9, len(a) - 0.5)
+        ax.axvline(0.5, color=T1, lw=1); ax.text(0.502, -0.75, "chance", color=T2, fontsize=9)
+        ax.set_xlim(0.48, 0.97); ax.grid(axis="y", visible=False)
+        ax.set_xlabel("AUC, participants never seen in training (0.5 = chance)")
+        ax.set_title(title, loc="left", fontsize=12)
+    fig.suptitle("Guessing one person's rating for one video", x=0.01, ha="left", fontsize=13, color=T1)
     plt.tight_layout(); plt.savefig(out / "fig3_prediction_auc.png", dpi=130); plt.close()
+
+
+def valence_figures(va, out):
+    style()
+    # Figure 4: dose-response
+    fig, axs = plt.subplots(1, 2, figsize=(11, 4.4))
+    x = np.arange(len(VALENCE_LABELS))
+    for ax, (f, yl, tit) in zip(axs, [("d_hr_1_10", "Heart-rate change vs own average (bpm)",
+                                       "Heart: the more unpleasant, the more it slows"),
+                                      ("d_rsp_rate", "Breathing-rate change vs own average (/min)",
+                                       "Breathing: almost flat with valence")]):
+        d = va["dose_response_vs_own_mean"][f]
+        m = np.array([d[k]["mean"] for k in VALENCE_LABELS]); ci = np.array([d[k]["ci95"] for k in VALENCE_LABELS])
+        ax.axhline(0, color=T2, lw=.8)
+        ax.errorbar(x, m, yerr=ci, color=COLORS[0], lw=2, marker="o", ms=7, capsize=4)
+        ax.set_xticks(x, VALENCE_LABELS)
+        ax.set_xlabel("Valence rating (1 = very unpleasant, 9 = very pleasant)")
+        ax.set_ylabel(yl); ax.set_title(tit, loc="left", fontsize=12)
+    lo = min(axs[0].get_ylim()[0], axs[1].get_ylim()[0]); hi = max(axs[0].get_ylim()[1], axs[1].get_ylim()[1])
+    for ax in axs:
+        ax.set_ylim(lo, hi)
+    fig.text(0.01, 0.01, "Each participant compared with his own average - mean over participants - bars = 95% CI",
+             color=T2, fontsize=8)
+    plt.tight_layout(rect=(0, 0.04, 1, 1)); plt.savefig(out / "fig4_valence_dose_response.png", dpi=130); plt.close()
+
+    # Figure 5: time course of the valence effect
+    tc = pd.DataFrame(va["time_course"])
+    fig, ax = plt.subplots(figsize=(9, 4.4))
+    xs = tc.second + 0.5
+    ax.axhline(0, color=T2, lw=.8); ax.axvline(0, color=T2, ls="--", lw=1)
+    ax.fill_between(xs, tc.slope_bpm_per_point - tc.ci95, tc.slope_bpm_per_point + tc.ci95, color=COLORS[0],
+                    alpha=.15, lw=0)
+    ax.plot(xs, tc.slope_bpm_per_point, color=COLORS[0], lw=2, marker="o", ms=5)
+    ax.text(0.15, ax.get_ylim()[1] * 0.92, "video starts", color=T2, fontsize=9)
+    ax.set_xlabel("Time from video onset (s)")
+    ax.set_ylabel("Heart rate per +1 point of valence (bpm)")
+    ax.set_title("When does valence reach the heart? From about 2 s after onset", loc="left")
+    fig.text(0.01, 0.01, "Slope of heart-rate change on valence, inside each participant, averaged - band = 95% CI. "
+             "Above 0 = slower heart for more unpleasant videos.", color=T2, fontsize=8)
+    plt.tight_layout(rect=(0, 0.04, 1, 1)); plt.savefig(out / "fig5_valence_time_course.png", dpi=130); plt.close()
 
 
 # ----------------------------------------------------------------- main
@@ -264,7 +354,7 @@ def run(trials_csv: Path, out: Path) -> dict:
 
     summary = {"cleaning": log}
     summary["main_question_contrasts"] = contrasts(t)
-    summary["mean_curve_bpm"] =t.groupby("high_arousal")[["c" + c for c in HR]].mean().round(3).to_dict("index")
+    summary["mean_curve_bpm"] = t.groupby("high_arousal")[["c" + c for c in HR]].mean().round(3).to_dict("index")
     summary["within_person"] = {f"{f}_vs_{r}": within_person_spearman(t, f, r)
                                 for f in ["d_hr_mean", "d_hr_min", "d_hr_late", "d_rsp_rate", "r_rsp_amp"]
                                 for r in ["valence_meta", "arousal_meta"]}
@@ -272,12 +362,15 @@ def run(trials_csv: Path, out: Path) -> dict:
                              .agg(d_hr_min=("d_hr_min", "mean"), valence=("valence_meta", "mean"),
                                   arousal=("arousal_meta", "mean"), n=("d_hr_min", "size"))
                              .round(3).to_dict("index"))
-    auc, per = predict(t)
-    auc.to_csv(out / "prediction_auc.csv", index=False)
-    per.rename("auc").to_csv(out / "prediction_auc_per_participant.csv")
-    summary["prediction"] = auc.round(4).to_dict("records")
-    summary["per_participant_auc"] = {"median": float(per.median()), "q25": float(per.quantile(.25)),
-                                      "q75": float(per.quantile(.75)), "share_above_0.6": float(np.mean(per > .6))}
+    summary["valence"] = valence_analysis(t)
+    auc, summary["prediction"], summary["per_participant_auc"] = {}, {}, {}
+    for key, target in [("valence", "low_valence"), ("arousal", "high_arousal")]:
+        auc[key], per = predict(t, target)
+        auc[key].to_csv(out / f"prediction_auc_{key}.csv", index=False)
+        per.rename("auc").to_csv(out / f"prediction_auc_per_participant_{key}.csv")
+        summary["prediction"][key] = auc[key].round(4).to_dict("records")
+        summary["per_participant_auc"][key] = {"median": float(per.median()), "q25": float(per.quantile(.25)),
+                                               "q75": float(per.quantile(.75))}
     v = video_level(t)
     v.to_csv(out / "video_level.csv")
     summary["video_level_spearman"] = {
@@ -286,6 +379,7 @@ def run(trials_csv: Path, out: Path) -> dict:
         for f in ["d_hr_min", "d_rsp_rate"] for r in ["valence", "arousal"]}
     summary["breathing_control"] = breathing_control(t, v)
     figures(t, v, auc, out)
+    valence_figures(summary["valence"], out)
     (out / "summary.json").write_text(json.dumps(summary, indent=2))
     print(json.dumps({k: summary[k] for k in ["cleaning", "prediction"]}, indent=2), flush=True)
     return summary
