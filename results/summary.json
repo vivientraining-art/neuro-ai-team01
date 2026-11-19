@@ -7,6 +7,13 @@
     "breathing_outside_4_40": 1082,
     "session_too_short_or_constant_ratings": 76,
     "trials_kept": 27204,
+    "share_kept_by_valence": {
+      "1-2": 0.923820352472996,
+      "3-4": 0.9336115326251897,
+      "5": 0.9132963988919668,
+      "6-7": 0.9249525478171996,
+      "8-9": 0.9190077704722056
+    },
     "participants_kept": 337,
     "sessions_kept": 559
   },
@@ -302,6 +309,26 @@
         "arousal_meta": {
           "coef_per_point": 0.05357988248356752,
           "p": 1.705566452947372e-08
+        }
+      },
+      "d_hr_1_10 ~ valence + arousal, crossed participant + video": {
+        "valence_meta": {
+          "coef_per_point": 0.05495259494573799,
+          "p": 0.000182536825862505
+        },
+        "arousal_meta": {
+          "coef_per_point": -0.0074993375478844,
+          "p": 0.5894498115856306
+        }
+      },
+      "d_rsp_rate ~ valence + arousal, crossed participant + video": {
+        "valence_meta": {
+          "coef_per_point": 0.0193761290890377,
+          "p": 0.06155516421809313
+        },
+        "arousal_meta": {
+          "coef_per_point": 0.0375996518976158,
+          "p": 0.00023801375205421025
         }
       }
     },

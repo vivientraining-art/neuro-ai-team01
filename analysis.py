@@ -43,6 +43,7 @@ def clean(t: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     t = t[(g.transform("size") >= 20) & (g.transform("std") > 0)]
     log["session_too_short_or_constant_ratings"] = n - len(t)
     log["trials_kept"] = len(t)
+    log["share_kept_by_valence"] = {}  # filled in run(): exclusions must not depend on valence
     log["participants_kept"] = int(t.participant_id.nunique())
     log["sessions_kept"] = int(t.session.nunique())
     return t.copy(), log
@@ -123,6 +124,15 @@ def valence_analysis(t: pd.DataFrame) -> dict:
         m = smf.mixedlm(formula, t, groups=t.participant_id).fit()
         out["mixed_models"][name] = {k: {"coef_per_point": float(m.params[k]), "p": float(m.pvalues[k])}
                                      for k in m.params.index if k not in ("Intercept", "Group Var")}
+    # (b2) crossed random effects: participants AND videos. Tests whether the effect generalises
+    # to other videos, not only to other people (the stimulus is a random sample too).
+    import statsmodels.api as sm
+    for f in ["d_hr_1_10", "d_rsp_rate"]:
+        m = sm.MixedLM.from_formula(f"{f} ~ valence_meta + arousal_meta", groups=np.ones(len(t)),
+                                    vc_formula={"participant": "0 + C(participant_id)", "video": "0 + C(video)"},
+                                    data=t).fit(method="lbfgs")
+        out["mixed_models"][f"{f} ~ valence + arousal, crossed participant + video"] = {
+            k: {"coef_per_point": float(m.params[k]), "p": float(m.pvalues[k])} for k in ["valence_meta", "arousal_meta"]}
     # (c) time course: second by second, slope of heart-rate change on valence inside each participant
     tc = []
     for k in range(-3, 10):
@@ -349,7 +359,11 @@ def valence_figures(va, out):
 # ----------------------------------------------------------------- main
 def run(trials_csv: Path, out: Path) -> dict:
     out.mkdir(parents=True, exist_ok=True)
-    t, log = clean(pd.read_csv(trials_csv))
+    raw = pd.read_csv(trials_csv)
+    t, log = clean(raw.copy())
+    kept = raw.index.isin(t.index)
+    vb = pd.cut(raw.valence_meta, VALENCE_BINS, labels=VALENCE_LABELS)
+    log["share_kept_by_valence"] = {str(k): float(v) for k, v in pd.Series(kept).groupby(vb, observed=True).mean().items()}
     t = add_features(t)
 
     summary = {"cleaning": log}

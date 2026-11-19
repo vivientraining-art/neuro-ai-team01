@@ -16,10 +16,10 @@ We ask:
 We use only **heart rate** (ECG) and **breathing**: two signals a simple chest strap can record.
 
 **Short answer: yes.**
-- For each point **lower** on the valence scale, heart rate drops **0.08 bpm more** (p < 10⁻¹², 337 participants). From "very pleasant" to "very unpleasant" this is about **0.6 bpm**; between unpleasant and calm videos, **1.1 bpm**.
-- The effect is about **valence, not intensity**: it is present at low and at high arousal.
+- For each point **lower** on the valence scale, heart rate drops **0.06 bpm more** (p = 0.0002, model with both participants and videos as random effects; 337 participants, 246+ videos). From "very pleasant" to "very unpleasant" this is about **0.4–0.6 bpm**; between unpleasant and calm videos, **1.1 bpm**.
+- The effect is about **valence, not intensity**: arousal has no robust effect on heart rate.
 - It starts **2 seconds** after the video begins and stays until the end.
-- **Breathing** follows arousal more than valence.
+- **Breathing** does the opposite: it follows arousal, not valence.
 - The effect is real across people, but **too small to read one person's feeling from one video**.
 
 ## Data
@@ -37,7 +37,7 @@ We use only **heart rate** (ECG) and **breathing**: two signals a simple chest s
 4. **Each participant is compared with himself.** People have different resting heart rates and use the rating scale differently, so all effects are computed inside each participant, then averaged.
 5. **Statistics**:
    - dose-response: heart-rate change for each valence level;
-   - mixed model: `heart-rate change ~ valence + arousal`, one intercept per participant (effect per rating point);
+   - mixed models: `heart-rate change ~ valence + arousal`, with random intercepts for **participants and videos** (crossed). Including videos tests whether the effect generalises to other videos, not only to other people;
    - time course: the same valence effect, second by second;
    - valence × arousal: unpleasant/pleasant × low/high arousal;
    - breathing control: the model again, with breathing rate and amplitude added.
@@ -50,7 +50,7 @@ We use only **heart rate** (ECG) and **breathing**: two signals a simple chest s
 ![dose response](results/fig4_valence_dose_response.png)
 
 Heart-rate change vs each participant's own average: −0.35 bpm for ratings 1–2, −0.19 for 3–4, and +0.1 to +0.2 for 5 to 9.
-Mixed model: **+0.081 bpm per valence point** (p = 3 × 10⁻¹³), i.e. lower valence → more deceleration.
+Mixed model: **+0.055 bpm per valence point** with participants and videos as random effects (p = 0.0002); +0.081 with participants only (p = 3 × 10⁻¹³). Lower valence → more deceleration. Exclusions do not depend on valence (91–93% of trials kept at every valence level).
 Breathing rate is almost flat across valence levels (right panel).
 
 ### 2. It is valence, not intensity
@@ -60,23 +60,25 @@ Breathing rate is almost flat across valence levels (right panel).
 | **Pleasant** (valence ≥ 5) | −1.27 | −1.51 |
 | **Unpleasant** (valence < 5) | **−1.72** | **−2.06** |
 
-Unpleasant videos slow the heart about **0.5 bpm more** than pleasant ones, **both** at low and at high arousal. Arousal adds a smaller effect (−0.03 bpm per point). So the heart reacts mainly to **how unpleasant** a video is, not to how strong the emotion is.
+Unpleasant videos slow the heart about **0.5 bpm more** than pleasant ones, **both** at low and at high arousal. Arousal seems to add a small effect (−0.03 bpm per point with participants only), but it **disappears** when videos are also modelled (−0.007, p = 0.6): it does not generalise across videos. The valence effect survives. So the heart reacts to **how unpleasant** a video is, not to how strong the emotion is. This matches the classic picture-viewing result: heart rate covaries with valence, skin conductance with arousal (Lang, Greenwald, Bradley & Hamm, 1993).
 
 ### 3. The timing: from 2 seconds after onset
 
 ![time course](results/fig5_valence_time_course.png)
 
-Before the video, valence has no effect (as expected: the participant does not know the video yet — a useful sanity check). The effect appears at **2 s**, is full at **3–4 s**, and stays until the end.
+Before the video, valence has no effect (as expected: the participant does not know the video yet — a useful sanity check). The effect appears at **2 s**, is full at **3–4 s**, and stays until the end. With 13 tests (one per second), seconds 3 to 7 remain significant after Bonferroni correction (p < 0.004).
 
 ### 4. The heart-rate curve
 
 ![heart rate curve](results/fig1_heart_rate_curve.png)
 
-After every video, heart rate drops by 1.5–3 bpm: the **orienting response** (attention to a new stimulus, vagal slowing of the heart). The drop is deeper for unpleasant videos. This fits the **defense cascade model** (Lang, Bradley & Cuthbert, 1997): facing a threat that cannot be escaped — a seated participant watching a screen — the body **freezes and observes**, with **fear bradycardia**. Greater deceleration for unpleasant than for pleasant or neutral pictures was shown by Bradley, Codispoti, Cuthbert & Lang (2001); we find the same with 10-second videos in 337 people.
+After every video, heart rate drops by 1.5–3 bpm. Cardiac deceleration during attentive intake of a new stimulus is the classic **orienting** account (Graham & Clifton, 1966), although the exact link between deceleration and the orienting reflex has been debated.
+The drop is deeper for unpleasant videos. This fits the **defense cascade model** (Lang, Bradley & Cuthbert, 1997): facing a threat that cannot be escaped — a seated participant watching a screen — the body **freezes and observes**, with **fear bradycardia**, a parasympathetically dominated state (Roelofs, 2017). Greater deceleration for unpleasant than for pleasant or neutral pictures was shown by Bradley, Codispoti, Cuthbert & Lang (2001); we find the same with 10-second videos in 337 people.
+**What heart rate alone cannot tell:** a slower heart can come from more vagal braking **or** from less sympathetic drive (for disgust, sympathetic withdrawal has been proposed). Separating the two would need other measures (e.g. pre-ejection period). Also, fear is often associated with heart-rate **increase** in the film and imagery literature (Kreibig, 2010); our short 10-s clips behave more like the picture-viewing paradigm.
 
 ### 5. Breathing follows arousal more than valence
 
-Mixed model on breathing-rate change: **+0.054 /min per arousal point** (p = 2 × 10⁻⁸) vs +0.023 per valence point (p = 0.006). More activating videos → breathing slows down less.
+Mixed model on breathing-rate change, participants and videos as random effects: **+0.038 /min per arousal point** (p = 0.0002), valence not significant (+0.019, p = 0.06). More activating videos → breathing slows down less. This agrees with earlier work: with pictures, arousal drives respiration and valence only modulates it (Gomez, Stahel & Danuser, 2004); with **film clips**, breathing changed with arousal while pleasantness had no influence (Gomez, Zimmermann, Guttormsen-Schär & Danuser, 2005).
 
 ![video level](results/fig2_video_level.png)
 
@@ -106,10 +108,12 @@ Heart rate guesses valence a little better than chance, and arousal not at all �
 - Laboratory context (seated, passive viewing) favours freezing. In real life, when one can act, fear usually **accelerates** the heart.
 - Skin conductance and EEG were deliberately not used, to stay with signals a simple wearable can record.
 - Participant IDs may not be unique people across cohorts (dataset documentation).
+- Ratings are given after each video; part of the rating could reflect the participant's own bodily reaction, so the direction of the link is not proven.
+- Video categories (fear, joy…) are the intended emotions of the stimuli; the main analyses use the participants' own ratings instead.
 
 ## Take-home message
 
-**The heart slows down more when a video feels unpleasant** — a freezing-like, vagal response that starts 2 s after onset and does not depend on how intense the emotion is. Breathing, instead, follows activation. These effects are clear across hundreds of people but far too small to read one person's feeling from one short video.
+**The heart slows down more when a video feels unpleasant** — a freezing-like, parasympathetically dominated response that starts 2 s after onset and does not depend on how intense the emotion is. Breathing, instead, follows activation. These effects are clear across hundreds of people but far too small to read one person's feeling from one short video.
 
 ## Why it matters for HABS
 
@@ -140,7 +144,12 @@ The code was written with the help of an AI assistant (Claude). The research que
 
 ## References
 
+- Graham, F. K., & Clifton, R. K. (1966). Heart-rate change as a component of the orienting response. *Psychological Bulletin*, 65(5), 305–320.
+- Lang, P. J., Greenwald, M. K., Bradley, M. M., & Hamm, A. O. (1993). Looking at pictures: Affective, facial, visceral, and behavioral reactions. *Psychophysiology*, 30(3), 261–273.
 - Lang, P. J., Bradley, M. M., & Cuthbert, B. N. (1997). Motivated attention: Affect, activation, and action. In *Attention and orienting*.
 - Bradley, M. M., Codispoti, M., Cuthbert, B. N., & Lang, P. J. (2001). Emotion and motivation I: Defensive and appetitive reactions in picture processing. *Emotion*, 1(3), 276–298.
+- Kreibig, S. D. (2010). Autonomic nervous system activity in emotion: A review. *Biological Psychology*, 84(3), 394–421.
+- Gomez, P., Stahel, W. A., & Danuser, B. (2004). Respiratory responses during affective picture viewing. *Biological Psychology*, 67(3), 359–373.
+- Gomez, P., Zimmermann, P., Guttormsen-Schär, S., & Danuser, B. (2005). Respiratory responses associated with affective processing of film stimuli. *Biological Psychology*, 68(3), 223–235.
 - Roelofs, K. (2017). Freeze for action: neurobiological mechanisms in animal and human freezing. *Phil. Trans. R. Soc. B*, 372.
 - Makowski, D. et al. (2021). NeuroKit2: A Python toolbox for neurophysiological signal processing. *Behavior Research Methods*.
