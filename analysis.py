@@ -137,6 +137,12 @@ def valence_analysis(t: pd.DataFrame) -> dict:
                                     data=t).fit(method="lbfgs")
         out["mixed_models"][name] = {
             k: {"coef_per_point": float(m.params[k]), "p": float(m.pvalues[k])} for k in ["valence_meta", "arousal_meta"]}
+    # (b3) between-video vs within-video ratings (raw units, outcome centred inside each participant)
+    out["between_within"] = {}
+    for f in ["d_hr_1_10", "d_rsp_rate"]:
+        d = between_within(t.dropna(subset=[f]))
+        d["c"] = d[f] - d.groupby("participant_id")[f].transform("mean")
+        out["between_within"][f] = fit_between_within(d, "c")
     # (c) time course: second by second, slope of heart-rate change on valence inside each participant
     tc = []
     for k in range(-3, 10):
@@ -155,6 +161,146 @@ def valence_analysis(t: pd.DataFrame) -> dict:
                                                  "ci95": float(1.96 * pp[(v, a)].std() / np.sqrt(pp[(v, a)].count())),
                                                  "n": int(pp[(v, a)].count())} for v, a in pp.columns}
     return out
+
+
+# ----------------------------------------------------------------- 2d. brief multimodal comparison
+MODALITIES = {  # outcome column: label, unit
+    "d_hr_1_10": ("Heart rate", "bpm"),
+    "d_rsp_rate": ("Breathing rate", "breaths/min"),
+    "d_gsr": ("Skin conductance", "µS"),
+    "d_pupil": ("Pupil diameter", "mm"),
+    "d_alpha": ("EEG alpha power", "log10 µV²/Hz"),
+}
+
+
+def robust_ok(x, k=4):
+    """True where x is within k robust SDs (MAD) of its median."""
+    med = np.nanmedian(x)
+    mad = np.nanmedian(np.abs(x - med)) * 1.4826
+    return np.abs(x - med) <= k * mad if mad > 0 else np.isfinite(x)
+
+
+def add_other_modalities(t: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+    """Change during the video (1-10 s) minus the 3 s before, with modality-specific quality rules.
+    Trials failing a rule get NaN for that modality only; heart-rate results are unaffected."""
+    log = {}
+    if "gsr_pre" in t:
+        # the GSR calibration clamps values outside its range to 1 µS: such trials are not usable
+        ok = (t.gsr_pre > 1.01) & (t.gsr_video > 1.01) & np.isfinite(t.gsr_video)
+        t["d_gsr"] = np.where(ok, t.gsr_video - t.gsr_pre, np.nan)
+        t["d_gsr"] = np.where(robust_ok(t.d_gsr.to_numpy()), t.d_gsr, np.nan)
+        log["skin_conductance_kept"] = int(t.d_gsr.notna().sum())
+    if "pupil_pre" in t:
+        ok = (t.pupil_valid_pre >= 0.5) & (t.pupil_valid_video >= 0.5)
+        t["d_pupil"] = np.where(ok, t.pupil_video - t.pupil_pre, np.nan)
+        t["d_pupil"] = np.where(robust_ok(t.d_pupil.to_numpy()), t.d_pupil, np.nan)
+        log["pupil_kept"] = int(t.d_pupil.notna().sum())
+    if "alpha_pre" in t:
+        # artefact rule: broadband power before and during the video within 4 robust SDs of the participant's own
+        ok = np.ones(len(t), bool)
+        for c in ["broad_pre", "broad_video"]:
+            ok &= t.groupby("participant_id")[c].transform(lambda s: pd.Series(robust_ok(s.to_numpy()), index=s.index)).astype(bool).to_numpy()
+        t["d_alpha"] = np.where(ok, t.alpha_video - t.alpha_pre, np.nan)
+        log["eeg_alpha_kept"] = int(t.d_alpha.notna().sum())
+    return t, log
+
+
+def between_within(d: pd.DataFrame) -> pd.DataFrame:
+    """Split each rating into a between-video part (the video's mean rating across viewers) and a
+    within-video part (this viewer's rating minus that mean)."""
+    d = d.copy()
+    for v in ["valence_meta", "arousal_meta"]:
+        d[v + "_b"] = d.groupby("video")[v].transform("mean")
+        d[v + "_w"] = d[v] - d[v + "_b"]
+    return d
+
+
+def fit_between_within(d: pd.DataFrame, y: str):
+    """Outcome already centred (or standardised) inside each participant; random intercept for videos.
+    Returns coefficient, 95% CI and p for between- and within-video valence and arousal."""
+    import statsmodels.api as sm
+    m = sm.MixedLM.from_formula(f"{y} ~ valence_meta_b + valence_meta_w + arousal_meta_b + arousal_meta_w",
+                                groups=d.video, data=d).fit(method="powell", maxiter=5000)
+    ci = m.conf_int()
+    out = {"converged": bool(m.converged)}
+    for k in ["valence_meta_b", "valence_meta_w", "arousal_meta_b", "arousal_meta_w"]:
+        name = k.replace("_meta", "")
+        out[name] = {"coef": float(m.params[k]), "ci_low": float(ci.loc[k, 0]), "ci_high": float(ci.loc[k, 1]),
+                     "p": float(m.pvalues[k])}
+    return out
+
+
+def multimodal_map(t: pd.DataFrame) -> pd.DataFrame:
+    """Same model for every modality: outcome standardised inside each participant (removes differences
+    between people, puts all signals on the same scale), between- and within-video ratings, random
+    intercept for videos. Effect = SD of the participant's own response per rating point."""
+    rows = []
+    for col, (label, unit) in MODALITIES.items():
+        if col not in t:
+            continue
+        d = t.dropna(subset=[col, "valence_meta", "arousal_meta"]).copy()
+        d = d[d.groupby("participant_id")[col].transform("size") >= 20]
+        d["z"] = d.groupby("participant_id")[col].transform(lambda s: (s - s.mean()) / (s.std() + 1e-12))
+        d = between_within(d)
+        r = fit_between_within(d, "z")
+        row = {"modality": label, "column": col, "unit": unit, "trials": len(d),
+               "participants": int(d.participant_id.nunique()), "mean_change": float(d[col].mean()),
+               "converged": r["converged"]}
+        for k in ["valence_b", "valence_w", "arousal_b", "arousal_w"]:
+            for f in ["coef", "ci_low", "ci_high", "p"]:
+                row[f"{k}_{f}"] = r[k][f]
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def multimodal_prediction(t: pd.DataFrame) -> pd.DataFrame:
+    """Does combining modalities help to guess one person's rating? Trials with all modalities only."""
+    cols = [c for c in MODALITIES if c in t]
+    d = t.dropna(subset=cols).copy()
+    d = d[d.groupby("participant_id")[cols[0]].transform("size") >= 20]
+    out = []
+    y_all = {"valence": d.low_valence.to_numpy(), "arousal": d.high_arousal.to_numpy()}
+    groups = d.participant_id.to_numpy()
+    folds = list(GroupKFold(n_splits=5).split(d, y_all["valence"], groups))
+    sets = {MODALITIES[c][0]: [c] for c in cols}
+    sets["All combined"] = cols
+    for target, y in y_all.items():
+        for name, cs in sets.items():
+            X = zscore_within(d, cs).to_numpy()
+            p = np.zeros(len(d))
+            for tr, te in folds:
+                p[te] = make_pipeline(StandardScaler(), LogisticRegression()).fit(X[tr], y[tr]).predict_proba(X[te])[:, 1]
+            out.append({"target": target, "signals": name, "auc": roc_auc_score(y, p), "trials": len(d)})
+    return pd.DataFrame(out)
+
+
+def multimodal_figure(mm: pd.DataFrame, out: Path):
+    style()
+    fig, axs = plt.subplots(1, 2, figsize=(11.5, 4.4), sharey=True, sharex=True)
+    y = np.arange(len(mm))[::-1]
+    for ax, (key, title) in zip(axs, [("valence", "VALENCE (+1 point = more pleasant)"),
+                                      ("arousal", "AROUSAL (+1 point = more activated)")]):
+        ax.axvline(0, color=T2, lw=1)
+        for yi, (_, r) in zip(y, mm.iterrows()):
+            for part, dy, filled in [("b", 0.12, True), ("w", -0.12, False)]:
+                c, lo, hi, p = (r[f"{key}_{part}_{f}"] for f in ["coef", "ci_low", "ci_high", "p"])
+                col = COLORS[0] if p < 0.05 else "#B5B5B5"
+                ax.plot([lo, hi], [yi + dy, yi + dy], color=col, lw=2.2)
+                ax.plot(c, yi + dy, "o", ms=7, mew=1.6, mec=col, mfc=col if filled else SURF)
+                if part == "b":
+                    ax.text(1.0, yi + dy, "p < 0.001" if p < 0.001 else f"p = {p:.2g}", va="center", ha="right",
+                            fontsize=8.5, color=T1 if p < 0.05 else T2, transform=ax.get_yaxis_transform())
+        ax.set_yticks(y, mm.modality); ax.grid(axis="y", visible=False)
+        ax.set_xlabel("Change per rating point (SD of the person's own response)")
+        ax.set_title(title, loc="left", fontsize=12)
+    axs[0].plot([], [], "o", color=T2, label="between videos (the video's mean rating)")
+    axs[0].plot([], [], "o", mfc=SURF, mec=T2, color=T2, label="within a video (this viewer vs others)")
+    fig.legend(*axs[0].get_legend_handles_labels(), frameon=False, fontsize=9, loc="lower center", ncol=2)
+    fig.suptitle("What each signal carries (blue = p < 0.05; videos as random effect, people removed by standardising)",
+                 x=0.01, ha="left", fontsize=11.5, color=T1)
+    lim = max(abs(mm[[c for c in mm if c.endswith(("ci_low", "ci_high"))]].to_numpy()).max() * 1.35, 0.05)
+    axs[0].set_xlim(-lim, lim)
+    plt.tight_layout(rect=(0, 0.07, 1, 1)); plt.savefig(out / "fig6_multimodal_map.png", dpi=130); plt.close()
 
 
 # ----------------------------------------------------------------- 3. prediction
@@ -381,6 +527,15 @@ def run(trials_csv: Path, out: Path) -> dict:
                                   arousal=("arousal_meta", "mean"), n=("d_hr_min", "size"))
                              .round(3).to_dict("index"))
     summary["valence"] = valence_analysis(t)
+    t, summary["cleaning"]["other_modalities"] = add_other_modalities(t)
+    if any(c in t for c in ["d_gsr", "d_pupil", "d_alpha"]):
+        mm = multimodal_map(t)
+        mm.to_csv(out / "multimodal_map.csv", index=False)
+        summary["multimodal_map"] = mm.round(5).to_dict("records")
+        mp = multimodal_prediction(t)
+        mp.to_csv(out / "multimodal_prediction.csv", index=False)
+        summary["multimodal_prediction"] = mp.round(4).to_dict("records")
+        multimodal_figure(mm, out)
     auc, summary["prediction"], summary["per_participant_auc"] = {}, {}, {}
     for key, target in [("valence", "low_valence"), ("arousal", "high_arousal")]:
         auc[key], per = predict(t, target)

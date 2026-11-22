@@ -71,13 +71,17 @@ def other_signals(bdf: Path):
     _, df, _ = load_bdf(bdf)
     gsr = np.array(df["GSR"], dtype=float, copy=True)
     gsr = nk.signal_filter(np.nan_to_num(gsr, nan=np.nanmedian(gsr)), sampling_rate=FS, highcut=3, method="butterworth", order=4)
-    left, right = (np.array(df[c], dtype=float, copy=True) for c in ("pupildiameter_le", "pupildiameter_ri"))
-    left[(left <= 0.5) | (left > 9)] = np.nan          # blinks and tracking losses
-    right[(right <= 0.5) | (right > 9)] = np.nan
-    pupil = np.nanmean(np.vstack([left, right]), axis=0)
     eeg = df[[c for c in EEG_POSTERIOR if c in df.columns]].to_numpy(dtype=float).T
-    n_eye = np.sum(~np.isnan(df["pupildiameter_le"].to_numpy(dtype=float)))
-    eye_rate = n_eye / (len(df) / FS) if len(df) else np.nan
+    if {"pupildiameter_le", "pupildiameter_ri"} <= set(df.columns):
+        left, right = (np.array(df[c], dtype=float, copy=True) for c in ("pupildiameter_le", "pupildiameter_ri"))
+        n_eye = np.sum(~np.isnan(left))
+        left[(left <= 0.5) | (left > 9)] = np.nan          # blinks and tracking losses
+        right[(right <= 0.5) | (right > 9)] = np.nan
+        with np.errstate(all="ignore"):
+            pupil = np.nanmean(np.vstack([left, right]), axis=0)
+        eye_rate = n_eye / (len(df) / FS) if len(df) else np.nan
+    else:                                                 # some recordings have no eye tracking
+        pupil, eye_rate = np.full(len(df), np.nan), np.nan
     del df
     return {"gsr": gsr, "pupil": pupil, "eeg": eeg, "eye_rate": eye_rate}
 
