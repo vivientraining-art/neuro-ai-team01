@@ -1,4 +1,4 @@
-# Does the heart slow down more when a video feels unpleasant?
+# Effect of emotional valence on heart rate during 10-second videos
 
 **Neuro-AI Hackathon 2026 · Team 01 (Multimodal AI) · Vivien Strudel**
 
@@ -10,13 +10,13 @@ After each 10-second video, participants rated two things:
 
 We ask:
 
-> **When a video feels more unpleasant (lower valence), does the heart slow down more?**
-> And what does breathing do?
+> **During a 10-second video, does lower valence reduce heart rate?**
+> Secondary: does arousal have the same effect, and what happens to breathing?
 
 We use only **heart rate** (ECG) and **breathing**: two signals a simple chest strap can record.
 
 **Short answer: yes.**
-- For each point **lower** on the valence scale, heart rate drops **0.06 bpm more** (p = 0.0002, model with both participants and videos as random effects; 337 participants, 246+ videos). From "very pleasant" to "very unpleasant" this is about **0.4–0.6 bpm**; between unpleasant and calm videos, **1.1 bpm**.
+- For each point **lower** on the valence scale (more unpleasant), heart rate drops **0.055 bpm more** (p = 0.0002, model with both participants and videos as random effects; 337 participants, 246+ videos). From "very pleasant" to "very unpleasant" this is about **0.4–0.6 bpm**; between unpleasant and calm videos, **1.1 bpm**.
 - The effect is about **valence, not intensity**: arousal has no robust effect on heart rate.
 - It starts **2 seconds** after the video begins and stays until the end.
 - **Breathing** does the opposite: it follows arousal, not valence.
@@ -113,7 +113,7 @@ Heart rate guesses valence a little better than chance, and arousal not at all �
 
 ## Take-home message
 
-**The heart slows down more when a video feels unpleasant** — a freezing-like, parasympathetically dominated response that starts 2 s after onset and does not depend on how intense the emotion is. Breathing, instead, follows activation. These effects are clear across hundreds of people but far too small to read one person's feeling from one short video.
+**Lower valence reduces heart rate: the heart slows down more when a video feels unpleasant** — a freezing-like, parasympathetically dominated response that starts 2 s after onset and does not depend on how intense the emotion is. Breathing, instead, follows activation. These effects are clear across hundreds of people but far too small to read one person's feeling from one short video.
 
 ## Why it matters for HABS
 
