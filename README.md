@@ -14,9 +14,9 @@ After each 10-second video, participants rated two things:
 We focus on **heart rate** (ECG) and **breathing**, two signals a simple chest strap can record, and briefly compare them with skin conductance, pupil diameter and EEG.
 
 **Short answer: yes, it does.**
-- Unpleasant videos slow the heart **1.1 bpm more** than calm videos (95% CI 0.9–1.3, p < 0.001; 336 participants, 26,803 trials).
-- The effect lies in the **content of the videos**: each point lost on a video's mean valence brings an extra drop of **0.095 bpm** (p = 0.0002). Intense, **activating** videos deepen the slowdown as well (p = 0.007).
-- **Within a video**, a viewer who finds it harsher than others does **not** show a slower heart (p = 0.34).
+- Unpleasant videos slow the heart **1.1 bpm more** than calm videos (95% CI 0.9–1.3, p < 0.001; 337 participants, 27,204 trials).
+- The effect lies in the **content of the videos**: each point lost on a video's mean valence brings an extra drop of **0.089 bpm** (p = 0.0004). Intense, **activating** videos deepen the slowdown as well (p = 0.004).
+- **Within a video**, a viewer who finds it harsher than others does **not** show a slower heart (p = 0.36).
 - The effect starts **2 seconds** after onset and is unchanged when breathing is controlled.
 - **Breathing** follows arousal. Among five signals, **the heart is the only one that clearly tracks valence**; breathing, skin conductance, pupil and EEG alpha track arousal.
 - The effect is real across people, but **too small to read one person's feeling from one video**, even with all five signals combined.
@@ -27,7 +27,7 @@ We focus on **heart rate** (ECG) and **breathing**, two signals a simple chest s
 - 355 participants, 1 to 3 sessions each; about 50 videos per session, drawn from **252 videos** in 12 balanced emotion categories; each video was seen by about 117 people.
 - Main signals: **ECG** and **respiration belt** (1 kHz). Comparison signals: **skin conductance** (GSR, µS), **pupil diameter** (mm, both eyes), **posterior EEG** (O1, O2, POz, PO3, PO4, PO7, PO8).
 - Ratings: valence and arousal given by the participant after each video (session metadata).
-- After quality control: **26,803 trials, 336 participants, 551 sessions** (from 29,069 extracted trials; every exclusion is counted in `results/summary.json`).
+- After quality control: **27,204 trials, 337 participants, 559 sessions** (from 29,474 extracted trials; every exclusion is counted in `results/summary.json`).
 
 ## Method
 
@@ -45,29 +45,29 @@ We focus on **heart rate** (ECG) and **breathing**, two signals a simple chest s
 
 ![heart rate curve](results/fig1_heart_rate_curve.png)
 
-After every video, heart rate drops by 1.5–3 bpm. Unpleasant videos (fear, disgust, anger) slow the heart by **an extra 1.07 bpm compared with calm videos** (95% CI 0.86–1.29, p < 0.001) and 0.74 bpm more than pleasant activating videos (0.52–0.95, p < 0.001).
+After every video, heart rate drops by 1.5–3 bpm. Unpleasant videos (fear, disgust, anger) slow the heart by **an extra 1.08 bpm compared with calm videos** (95% CI 0.86–1.29, p < 0.001) and 0.72 bpm more than pleasant activating videos (0.50–0.94, p < 0.001).
 
 ### 2. The more unpleasant the video, the slower the heart
 
 ![dose response](results/fig4_valence_dose_response.png)
 
-Heart-rate change vs each participant's own average: −0.39 bpm for ratings 1–2, −0.18 for 3–4, and +0.12 to +0.19 for 5 to 9. Breathing rate is almost flat across valence levels (right panel).
+Heart-rate change vs each participant's own average: −0.35 bpm for ratings 1–2, −0.19 for 3–4, and +0.11 to +0.19 for 5 to 9. Breathing rate is almost flat across valence levels (right panel).
 
 ### 3. Content, not personal feeling
 
 | Heart-rate change (bpm per rating point) | Between videos (the video's mean rating) | Within a video (this viewer vs others) |
 |---|---|---|
-| **Valence** | **+0.095**, p = 0.0002 | +0.016, p = 0.34 |
-| **Arousal** | **−0.137**, p = 0.007 | +0.004, p = 0.75 |
+| **Valence** | **+0.089**, p = 0.0004 | +0.016, p = 0.36 |
+| **Arousal** | **−0.144**, p = 0.004 | +0.005, p = 0.72 |
 
 Videos that are, on average, unpleasant **or** intense deepen the slowdown. Within the same video, however, a viewer who rates it differently from others shows no different heart response. The heart reacts to **what the video is**, not to each viewer's nuance of feeling. This explains why individual prediction fails (check 2).
 
 | Mean heart-rate change (bpm) | Calm (arousal < 5) | Activating (arousal ≥ 5) |
 |---|---|---|
-| **Pleasant** (valence ≥ 5) | −1.22 | −1.46 |
-| **Unpleasant** (valence < 5) | **−1.69** | **−2.04** |
+| **Pleasant** (valence ≥ 5) | −1.27 | −1.51 |
+| **Unpleasant** (valence < 5) | **−1.72** | **−2.06** |
 
-A simpler model with one rating term and crossed random effects for participants and videos gives +0.057 bpm per valence point (p = 0.0001) and no arousal effect (p = 0.57): it mixes the between- and within-video parts, which hides the arousal effect. We therefore use the decomposition.
+A simpler model with one rating term and crossed random effects for participants and videos gives +0.055 bpm per valence point (p = 0.0002) and no arousal effect (p = 0.59): it mixes the between- and within-video parts, which hides the arousal effect. We therefore use the decomposition.
 
 ### 4. The timing: from 2 seconds after onset
 
@@ -79,7 +79,7 @@ Before the video, valence has no effect (as expected: the video is not known yet
 
 ![video level](results/fig2_video_level.png)
 
-Breathing rate decreases during videos on average (−0.45 breaths/min), and less so for activating videos: **+0.191 /min per point of the video's mean arousal** (p < 10⁻⁸); valence has a much smaller effect (+0.039, p = 0.02). At video level (246 videos with ≥ 30 viewers): heart-rate deceleration ↔ unpleasantness (ρ = 0.32) and arousal (ρ = −0.25); breathing ↔ arousal (ρ = 0.31), not valence (ρ = 0.03, n.s.).
+Breathing rate decreases during videos on average (−0.45 breaths/min), and less so for activating videos: **+0.196 /min per point of the video's mean arousal** (p < 10⁻⁸); valence has a much smaller effect (+0.041, p = 0.01). At video level (246 videos with ≥ 30 viewers): heart-rate deceleration ↔ unpleasantness (ρ = 0.32) and arousal (ρ = −0.25); breathing ↔ arousal (ρ = 0.31), not valence (ρ = 0.03, n.s.).
 
 ### 6. Multimodal map: what each signal carries
 
@@ -89,9 +89,9 @@ Same windows and same model for every signal, on outcomes standardised inside ea
 
 | Signal | Valence | Arousal |
 |---|---|---|
-| **Heart rate** | **+0.024, p < 0.001** | −0.030, p = 0.012 |
-| Breathing rate | +0.013, p = 0.009 | **+0.061, p < 0.001** |
-| Skin conductance | +0.002, n.s. | **+0.051, p < 0.001** (also within a video, p < 0.001) |
+| **Heart rate** | **+0.023, p < 0.001** | −0.032, p = 0.008 |
+| Breathing rate | +0.013, p = 0.007 | **+0.062, p < 0.001** |
+| Skin conductance | +0.002, n.s. | **+0.050, p < 0.001** (also within a video, p < 0.001) |
 | Pupil diameter | −0.007, n.s. | +0.019, p = 0.016 |
 | EEG alpha power | +0.008, n.s. | **−0.056, p < 0.001** |
 
@@ -99,7 +99,7 @@ The heart is the only signal that clearly carries **valence**. Breathing, skin c
 
 ### Check 1. Is it just breathing? No
 
-With breathing rate and amplitude change added to the model, the between-video effects stay: valence **+0.090** (p = 0.0003), arousal −0.128 (p = 0.01).
+With breathing rate and amplitude change added to the model, the between-video effects stay: valence **+0.084** (p = 0.0005), arousal −0.133 (p = 0.006).
 
 ### Check 2. Can we read one person from one video? No
 

@@ -1,349 +1,349 @@
 {
   "cleaning": {
-    "trials_extracted": 29069,
+    "trials_extracted": 29474,
     "missing_rating": 15,
-    "bad_beat_detection": 888,
+    "bad_beat_detection": 891,
     "heart_rate_outside_40_180": 206,
-    "breathing_outside_4_40": 1081,
+    "breathing_outside_4_40": 1082,
     "session_too_short_or_constant_ratings": 76,
-    "trials_kept": 26803,
+    "trials_kept": 27204,
     "share_kept_by_valence": {
-      "1-2": 0.923110151187905,
-      "3-4": 0.932718185313341,
-      "5": 0.9123249299719888,
-      "6-7": 0.9237527922561429,
-      "8-9": 0.9181516158260344
+      "1-2": 0.923820352472996,
+      "3-4": 0.9336115326251897,
+      "5": 0.9132963988919668,
+      "6-7": 0.9249525478171996,
+      "8-9": 0.9190077704722056
     },
-    "participants_kept": 336,
-    "sessions_kept": 551,
+    "participants_kept": 337,
+    "sessions_kept": 559,
     "other_modalities": {
-      "skin_conductance_kept": 18501,
+      "skin_conductance_kept": 18791,
       "pupil_kept": 26519,
-      "eeg_alpha_kept": 25435
+      "eeg_alpha_kept": 25816
     }
   },
   "main_question_contrasts": {
     "d_hr_1_10: unpleasant - calm": {
-      "difference": -1.0739877508358269,
-      "ci95_low": -1.2902972164912423,
-      "ci95_high": -0.8576782851804114,
+      "difference": -1.075891279994532,
+      "ci95_low": -1.2900565519074387,
+      "ci95_high": -0.8617260080816251,
       "unit": "bpm",
-      "p_ttest": 7.120321649807835e-20,
-      "n": 336
+      "p_ttest": 2.8999506752581186e-20,
+      "n": 337
     },
     "d_hr_1_10: unpleasant - pleasant_activating": {
-      "difference": -0.7391952904161315,
-      "ci95_low": -0.9542968832019674,
-      "ci95_high": -0.5240936976302957,
+      "difference": -0.7182950866722052,
+      "ci95_low": -0.9381322475073564,
+      "ci95_high": -0.49845792583705406,
       "unit": "bpm",
-      "p_ttest": 7.12432598142672e-11,
-      "n": 336
+      "p_ttest": 5.098611619018424e-10,
+      "n": 337
     },
     "d_hr_1_10: pleasant_activating - calm": {
-      "difference": -0.33479246041969524,
-      "ci95_low": -0.56482243274781,
-      "ci95_high": -0.10476248809158048,
+      "difference": -0.35759619332232656,
+      "ci95_low": -0.590156559428845,
+      "ci95_high": -0.12503582721580805,
       "unit": "bpm",
-      "p_ttest": 0.004605111323856374,
-      "n": 336
+      "p_ttest": 0.0027761465929332066,
+      "n": 337
     },
     "d_rsp_rate: unpleasant - calm": {
-      "difference": 0.05268272695500855,
-      "ci95_low": -0.12842230288461054,
-      "ci95_high": 0.23378775679462765,
+      "difference": 0.0658177439297368,
+      "ci95_low": -0.11463170484610982,
+      "ci95_high": 0.24626719270558342,
       "unit": "breaths/min",
-      "p_ttest": 0.5689539787729919,
-      "n": 336
+      "p_ttest": 0.47516907416348814,
+      "n": 337
     },
     "d_rsp_rate: unpleasant - pleasant_activating": {
-      "difference": -0.302685253368989,
-      "ci95_low": -0.4777386296398536,
-      "ci95_high": -0.1276318770981244,
+      "difference": -0.29157122763418186,
+      "ci95_low": -0.4622416254301681,
+      "ci95_high": -0.12090082983819558,
       "unit": "breaths/min",
-      "p_ttest": 0.0007850293581071863,
-      "n": 336
+      "p_ttest": 0.0009049034553315057,
+      "n": 337
     },
     "d_rsp_rate: pleasant_activating - calm": {
-      "difference": 0.3553679803239976,
-      "ci95_low": 0.16497283144524982,
-      "ci95_high": 0.5457631292027454,
+      "difference": 0.35738897156391874,
+      "ci95_low": 0.16833664348253832,
+      "ci95_high": 0.5464412996452992,
       "unit": "breaths/min",
-      "p_ttest": 0.0002947936152958369,
-      "n": 336
+      "p_ttest": 0.00024687705807123706,
+      "n": 337
     }
   },
   "mean_curve_bpm": {
     "0": {
-      "chr_-3": -1.004,
+      "chr_-3": -0.975,
       "chr_-2": 0.024,
-      "chr_-1": 0.98,
-      "chr_+0": 0.984,
-      "chr_+1": 0.196,
-      "chr_+2": -0.701,
-      "chr_+3": -1.288,
-      "chr_+4": -1.745,
-      "chr_+5": -2.076,
-      "chr_+6": -2.236,
-      "chr_+7": -2.155,
-      "chr_+8": -1.982,
-      "chr_+9": -1.848
+      "chr_-1": 0.951,
+      "chr_+0": 0.949,
+      "chr_+1": 0.155,
+      "chr_+2": -0.734,
+      "chr_+3": -1.327,
+      "chr_+4": -1.789,
+      "chr_+5": -2.121,
+      "chr_+6": -2.28,
+      "chr_+7": -2.191,
+      "chr_+8": -2.015,
+      "chr_+9": -1.886
     },
     "1": {
-      "chr_-3": -0.972,
-      "chr_-2": 0.019,
-      "chr_-1": 0.954,
-      "chr_+0": 1.053,
-      "chr_+1": 0.137,
-      "chr_+2": -0.768,
-      "chr_+3": -1.381,
-      "chr_+4": -1.922,
-      "chr_+5": -2.223,
-      "chr_+6": -2.275,
-      "chr_+7": -2.192,
-      "chr_+8": -2.099,
-      "chr_+9": -1.933
+      "chr_-3": -0.946,
+      "chr_-2": 0.02,
+      "chr_-1": 0.926,
+      "chr_+0": 1.007,
+      "chr_+1": 0.093,
+      "chr_+2": -0.815,
+      "chr_+3": -1.432,
+      "chr_+4": -1.966,
+      "chr_+5": -2.254,
+      "chr_+6": -2.31,
+      "chr_+7": -2.217,
+      "chr_+8": -2.131,
+      "chr_+9": -1.976
     }
   },
   "within_person": {
     "d_hr_mean_vs_valence_meta": {
-      "median_rho": 0.05308831631143003,
-      "p_wilcoxon": 5.918800819131975e-11,
-      "n": 336
+      "median_rho": 0.05190395722883223,
+      "p_wilcoxon": 1.3011983756237646e-10,
+      "n": 337
     },
     "d_hr_mean_vs_arousal_meta": {
-      "median_rho": -0.015065188373479007,
-      "p_wilcoxon": 0.0059113322283971086,
-      "n": 336
+      "median_rho": -0.01503153919393816,
+      "p_wilcoxon": 0.004694044794256805,
+      "n": 337
     },
     "d_hr_min_vs_valence_meta": {
-      "median_rho": 0.06089825301498391,
-      "p_wilcoxon": 1.8075157805596189e-13,
-      "n": 336
+      "median_rho": 0.059178306039695906,
+      "p_wilcoxon": 5.960054279677898e-13,
+      "n": 337
     },
     "d_hr_min_vs_arousal_meta": {
-      "median_rho": -0.018671706092646675,
-      "p_wilcoxon": 0.004645124811455965,
-      "n": 336
+      "median_rho": -0.016619587119174918,
+      "p_wilcoxon": 0.005049681003344964,
+      "n": 337
     },
     "d_hr_late_vs_valence_meta": {
-      "median_rho": 0.052434507415276055,
-      "p_wilcoxon": 1.541837770985649e-08,
-      "n": 336
+      "median_rho": 0.04598703642891167,
+      "p_wilcoxon": 4.3475224898076446e-08,
+      "n": 337
     },
     "d_hr_late_vs_arousal_meta": {
-      "median_rho": -0.018841175266265248,
-      "p_wilcoxon": 0.023895308961347523,
-      "n": 336
+      "median_rho": -0.018608471486044647,
+      "p_wilcoxon": 0.022653640251527617,
+      "n": 337
     },
     "d_rsp_rate_vs_valence_meta": {
-      "median_rho": 0.013698099785272155,
-      "p_wilcoxon": 0.12086767421818768,
-      "n": 336
+      "median_rho": 0.014345059415474825,
+      "p_wilcoxon": 0.09214148060760727,
+      "n": 337
     },
     "d_rsp_rate_vs_arousal_meta": {
-      "median_rho": 0.0460582762341635,
-      "p_wilcoxon": 2.8557222621612694e-09,
-      "n": 336
+      "median_rho": 0.04783947418557221,
+      "p_wilcoxon": 1.6473706970880892e-09,
+      "n": 337
     },
     "r_rsp_amp_vs_valence_meta": {
-      "median_rho": 0.027332348795942134,
-      "p_wilcoxon": 1.726450564196375e-06,
-      "n": 336
+      "median_rho": 0.026919475926617246,
+      "p_wilcoxon": 2.304941826648222e-06,
+      "n": 337
     },
     "r_rsp_amp_vs_arousal_meta": {
-      "median_rho": -0.005242283273961555,
-      "p_wilcoxon": 0.4956878389253897,
-      "n": 336
+      "median_rho": -0.005708295866235488,
+      "p_wilcoxon": 0.35849994367111815,
+      "n": 337
     }
   },
   "by_emotion": {
     "colere": {
-      "d_hr_min": -5.441,
-      "valence": 2.602,
-      "arousal": 5.766,
-      "n": 2225
+      "d_hr_min": -5.496,
+      "valence": 2.609,
+      "arousal": 5.764,
+      "n": 2259
     },
     "culpabilite": {
-      "d_hr_min": -5.392,
-      "valence": 3.596,
-      "arousal": 5.125,
-      "n": 2210
+      "d_hr_min": -5.429,
+      "valence": 3.589,
+      "arousal": 5.123,
+      "n": 2244
     },
     "curiosite": {
-      "d_hr_min": -5.369,
-      "valence": 5.869,
-      "arousal": 4.709,
-      "n": 2253
+      "d_hr_min": -5.415,
+      "valence": 5.867,
+      "arousal": 4.714,
+      "n": 2281
     },
     "degout": {
-      "d_hr_min": -5.853,
-      "valence": 2.401,
-      "arousal": 5.269,
-      "n": 2243
+      "d_hr_min": -5.862,
+      "valence": 2.405,
+      "arousal": 5.273,
+      "n": 2276
     },
     "excitation": {
-      "d_hr_min": -4.986,
-      "valence": 6.78,
-      "arousal": 6.134,
-      "n": 2164
+      "d_hr_min": -5.065,
+      "valence": 6.782,
+      "arousal": 6.128,
+      "n": 2203
     },
     "joie": {
-      "d_hr_min": -4.677,
-      "valence": 7.585,
+      "d_hr_min": -4.737,
+      "valence": 7.582,
       "arousal": 5.604,
-      "n": 2241
+      "n": 2280
     },
     "neutre": {
-      "d_hr_min": -4.517,
-      "valence": 5.832,
-      "arousal": 3.55,
-      "n": 2274
+      "d_hr_min": -4.537,
+      "valence": 5.835,
+      "arousal": 3.553,
+      "n": 2307
     },
     "peur": {
-      "d_hr_min": -5.777,
-      "valence": 3.321,
-      "arousal": 5.911,
-      "n": 2240
+      "d_hr_min": -5.821,
+      "valence": 3.32,
+      "arousal": 5.918,
+      "n": 2276
     },
     "relaxation": {
-      "d_hr_min": -4.853,
-      "valence": 7.554,
-      "arousal": 3.343,
-      "n": 2226
+      "d_hr_min": -4.92,
+      "valence": 7.548,
+      "arousal": 3.333,
+      "n": 2257
     },
     "sensualite": {
-      "d_hr_min": -5.377,
-      "valence": 6.623,
-      "arousal": 4.716,
-      "n": 2247
+      "d_hr_min": -5.438,
+      "valence": 6.622,
+      "arousal": 4.713,
+      "n": 2276
     },
     "surprise": {
-      "d_hr_min": -5.24,
-      "valence": 5.335,
-      "arousal": 5.419,
-      "n": 2216
+      "d_hr_min": -5.298,
+      "valence": 5.338,
+      "arousal": 5.415,
+      "n": 2249
     },
     "tristesse": {
-      "d_hr_min": -5.483,
-      "valence": 2.775,
-      "arousal": 5.114,
-      "n": 2264
+      "d_hr_min": -5.52,
+      "valence": 2.776,
+      "arousal": 5.116,
+      "n": 2296
     }
   },
   "valence": {
     "dose_response_vs_own_mean": {
       "d_hr_1_10": {
         "1-2": {
-          "mean": -0.38909246841151496,
-          "ci95": 0.16807897053431062
+          "mean": -0.3469151944064974,
+          "ci95": 0.16871713998966112
         },
         "3-4": {
-          "mean": -0.17622646200635186,
-          "ci95": 0.1885005571765268
+          "mean": -0.18596371826243804,
+          "ci95": 0.18827761648735014
         },
         "5": {
-          "mean": 0.1428853930941674,
-          "ci95": 0.2637922213627031
+          "mean": 0.1275846118888756,
+          "ci95": 0.2579748952055046
         },
         "6-7": {
-          "mean": 0.12135351958696047,
-          "ci95": 0.1343474353346366
+          "mean": 0.10951186485617187,
+          "ci95": 0.13228674369217414
         },
         "8-9": {
-          "mean": 0.1948661057158564,
-          "ci95": 0.16123029525850027
+          "mean": 0.18983302211809938,
+          "ci95": 0.16082603186706096
         }
       },
       "d_rsp_rate": {
         "1-2": {
-          "mean": -0.09073707504393748,
-          "ci95": 0.1320004720461011
+          "mean": -0.05554623371349699,
+          "ci95": 0.11117596722621033
         },
         "3-4": {
-          "mean": 0.03179099113527782,
-          "ci95": 0.13108580344231255
+          "mean": 0.025496841878916057,
+          "ci95": 0.13055551128500165
         },
         "5": {
-          "mean": -0.10780285142851823,
-          "ci95": 0.17564030432860162
+          "mean": -0.10331729562761872,
+          "ci95": 0.17707962553696985
         },
         "6-7": {
-          "mean": 0.04744031748428313,
-          "ci95": 0.11773051123163464
+          "mean": 0.04940187929763295,
+          "ci95": 0.11751087040876498
         },
         "8-9": {
-          "mean": 0.09254413757044669,
-          "ci95": 0.14862821725104747
+          "mean": 0.07991453847360308,
+          "ci95": 0.1464890694104756
         }
       }
     },
     "mixed_models": {
       "d_hr_1_10 ~ valence + arousal": {
         "valence_meta": {
-          "coef_per_point": 0.08439274979615945,
-          "p": 2.441750366954936e-14
+          "coef_per_point": 0.08141492588827003,
+          "p": 2.730143083757583e-13
         },
         "arousal_meta": {
-          "coef_per_point": -0.033067549172109856,
-          "p": 0.009568008607621914
+          "coef_per_point": -0.03315534311788636,
+          "p": 0.010028682781137556
         }
       },
       "d_hr_1_10 ~ valence + arousal + breathing": {
         "valence_meta": {
-          "coef_per_point": 0.07857948202166096,
-          "p": 8.647183554350039e-13
+          "coef_per_point": 0.07566912041247177,
+          "p": 7.96548584741493e-12
         },
         "arousal_meta": {
-          "coef_per_point": -0.03321932727699756,
-          "p": 0.008722651518833072
+          "coef_per_point": -0.03265118676448659,
+          "p": 0.010635641993918173
         },
         "d_rsp_rate": {
-          "coef_per_point": 0.0729664798136948,
-          "p": 6.147402695499128e-18
+          "coef_per_point": 0.07134084605370072,
+          "p": 6.011502088698092e-17
         },
         "r_rsp_amp": {
-          "coef_per_point": 1.848916824845959,
-          "p": 8.205644487385335e-94
+          "coef_per_point": 1.8684150312963894,
+          "p": 1.9925248484328014e-94
         }
       },
       "d_rsp_rate ~ valence + arousal": {
         "valence_meta": {
-          "coef_per_point": 0.022221303455602946,
-          "p": 0.007515470832738326
+          "coef_per_point": 0.022625653434907706,
+          "p": 0.006047735405860331
         },
         "arousal_meta": {
-          "coef_per_point": 0.053018414050020626,
-          "p": 2.996083998239126e-08
+          "coef_per_point": 0.05357988248356772,
+          "p": 1.70556645294716e-08
         }
       },
       "d_hr_1_10 ~ valence + arousal, crossed participant + video": {
         "valence_meta": {
-          "coef_per_point": 0.056483660342406955,
-          "p": 0.00011829786682538519
+          "coef_per_point": 0.054952594945737426,
+          "p": 0.00018253682586253506
         },
         "arousal_meta": {
-          "coef_per_point": -0.007791630084477712,
-          "p": 0.5715155453464082
+          "coef_per_point": -0.007499337547884596,
+          "p": 0.5894498115856208
         }
       },
       "d_hr_1_10 ~ valence + arousal + breathing, crossed participant + video": {
         "valence_meta": {
-          "coef_per_point": 0.05290466562921575,
-          "p": 0.000248481456049808
+          "coef_per_point": 0.051398095234009164,
+          "p": 0.0003764347946072279
         },
         "arousal_meta": {
-          "coef_per_point": -0.009666719352336546,
-          "p": 0.47854123926766756
+          "coef_per_point": -0.008849338727700336,
+          "p": 0.5203646913099191
         }
       },
       "d_rsp_rate ~ valence + arousal, crossed participant + video": {
         "valence_meta": {
-          "coef_per_point": 0.01866653481711537,
-          "p": 0.07316004156866954
+          "coef_per_point": 0.01937612908903736,
+          "p": 0.0615551642180978
         },
         "arousal_meta": {
-          "coef_per_point": 0.03768925094839324,
-          "p": 0.00024813256310319165
+          "coef_per_point": 0.03759965189761561,
+          "p": 0.00023801375205422627
         }
       }
     },
@@ -351,177 +351,177 @@
       "d_hr_1_10": {
         "converged": true,
         "valence_b": {
-          "coef": 0.09507123397170947,
-          "ci_low": 0.04566091692199086,
-          "ci_high": 0.14448155102142807,
-          "p": 0.00016246430255867323
+          "coef": 0.08889383203607967,
+          "ci_low": 0.04011666101754329,
+          "ci_high": 0.13767100305461605,
+          "p": 0.0003543582299570118
         },
         "valence_w": {
-          "coef": 0.016302482068227816,
-          "ci_low": -0.01744798207487763,
-          "ci_high": 0.05005294621133326,
-          "p": 0.3437808979470075
+          "coef": 0.015850098394674647,
+          "ci_low": -0.018198427167395094,
+          "ci_high": 0.04989862395674439,
+          "p": 0.3615620953340146
         },
         "arousal_b": {
-          "coef": -0.1373811591591598,
-          "ci_low": -0.23670930916145466,
-          "ci_high": -0.03805300915686495,
-          "p": 0.006711422107656058
+          "coef": -0.14435948162947612,
+          "ci_low": -0.24210532989535555,
+          "ci_high": -0.04661363336359668,
+          "p": 0.0037958935793218837
         },
         "arousal_w": {
-          "coef": 0.004105104403779207,
-          "ci_low": -0.021525284239185684,
-          "ci_high": 0.029735493046744096,
-          "p": 0.7535828316736856
+          "coef": 0.004798252228045826,
+          "ci_low": -0.021092993435972825,
+          "ci_high": 0.03068949789206448,
+          "p": 0.7164352602722788
         }
       },
       "d_rsp_rate": {
         "converged": true,
         "valence_b": {
-          "coef": 0.03924344595241708,
-          "ci_low": 0.006838170468863515,
-          "ci_high": 0.07164872143597065,
-          "p": 0.017617714443493013
+          "coef": 0.04075984240224716,
+          "ci_low": 0.00848398807071668,
+          "ci_high": 0.07303569673377763,
+          "p": 0.013317742811776166
         },
         "valence_w": {
-          "coef": 0.02471323324564586,
-          "ci_low": -0.000744999971213689,
-          "ci_high": 0.05017146646250541,
-          "p": 0.05709166874683823
+          "coef": 0.025381097341974516,
+          "ci_low": 9.866707014789117e-05,
+          "ci_high": 0.05066352761380114,
+          "p": 0.04911259098990605
         },
         "arousal_b": {
-          "coef": 0.19126286161687525,
-          "ci_low": 0.12626909451110244,
-          "ci_high": 0.2562566287226481,
-          "p": 8.033304603072305e-09
+          "coef": 0.19639691644669685,
+          "ci_low": 0.13181103929256063,
+          "ci_high": 0.2609827936008331,
+          "p": 2.5226051752623246e-09
         },
         "arousal_w": {
-          "coef": 0.01696285436941052,
-          "ci_low": -0.0023703437977217225,
-          "ci_high": 0.036296052536542764,
-          "p": 0.0854937352312016
+          "coef": 0.016734998665865555,
+          "ci_low": -0.0024903158623061535,
+          "ci_high": 0.035960313194037266,
+          "p": 0.08799250737344592
         }
       },
       "d_hr_1_10_breathing_controlled": {
         "converged": true,
         "valence_b": {
-          "coef": 0.08981516789593236,
-          "p": 0.00024744803554634657
+          "coef": 0.08377557290500061,
+          "p": 0.0005435617464063481
         },
         "valence_w": {
-          "coef": 0.014137374436407767,
-          "p": 0.40858992738238353
+          "coef": 0.013910200254374413,
+          "p": 0.4202714459840733
         },
         "arousal_b": {
-          "coef": -0.1276177627734676,
-          "p": 0.009592824208104634
+          "coef": -0.13312156778758905,
+          "p": 0.00611007560172961
         },
         "arousal_w": {
-          "coef": 0.0022380187899238117,
-          "p": 0.8632280169469639
+          "coef": 0.0031997771392570746,
+          "p": 0.8073802339069606
         }
       }
     },
     "time_course": [
       {
         "second": -3,
-        "slope_bpm_per_point": 0.001236546290578799,
-        "ci95": 0.02013511359807126,
-        "p": 0.9042635071659255
+        "slope_bpm_per_point": -0.0003038880039038017,
+        "ci95": 0.01975849580147456,
+        "p": 0.9759692841740426
       },
       {
         "second": -2,
-        "slope_bpm_per_point": 0.002434915033417078,
-        "ci95": 0.016127539054931316,
-        "p": 0.7674758449541071
+        "slope_bpm_per_point": 0.0022562422606968,
+        "ci95": 0.016121028378475975,
+        "p": 0.7840113723886336
       },
       {
         "second": -1,
-        "slope_bpm_per_point": -0.0036714613239958362,
-        "ci95": 0.017905056370288008,
-        "p": 0.6880130015942751
+        "slope_bpm_per_point": -0.0019523542567929718,
+        "ci95": 0.017312383773208997,
+        "p": 0.8252007154681184
       },
       {
         "second": 0,
-        "slope_bpm_per_point": -0.014943449532582722,
-        "ci95": 0.03131464203604105,
-        "p": 0.35029795367839395
+        "slope_bpm_per_point": -0.013749650515320448,
+        "ci95": 0.031230128742025406,
+        "p": 0.3887932248002652
       },
       {
         "second": 1,
-        "slope_bpm_per_point": 0.004577803913467933,
-        "ci95": 0.034729432866055766,
-        "p": 0.7962921943699207
+        "slope_bpm_per_point": 1.0053796214286038e-06,
+        "ci95": 0.035026477092102756,
+        "p": 0.9999551454383824
       },
       {
         "second": 2,
-        "slope_bpm_per_point": 0.05730010720284863,
-        "ci95": 0.04023323753518799,
-        "p": 0.005548558024467396
+        "slope_bpm_per_point": 0.051348090791365944,
+        "ci95": 0.03967214803694603,
+        "p": 0.011637451816356944
       },
       {
         "second": 3,
-        "slope_bpm_per_point": 0.0935310168988812,
-        "ci95": 0.05214643978206944,
-        "p": 0.0004993259129073892
+        "slope_bpm_per_point": 0.08912719042654717,
+        "ci95": 0.05203990099854886,
+        "p": 0.0008787459862148573
       },
       {
         "second": 4,
-        "slope_bpm_per_point": 0.10085016073486414,
-        "ci95": 0.06241318790183522,
-        "p": 0.001681472562688287
+        "slope_bpm_per_point": 0.09434469421393453,
+        "ci95": 0.062001183083179236,
+        "p": 0.0030684803010540686
       },
       {
         "second": 5,
-        "slope_bpm_per_point": 0.09224847673254688,
-        "ci95": 0.05843137218669326,
-        "p": 0.0021385338565246634
+        "slope_bpm_per_point": 0.08907816821830998,
+        "ci95": 0.05836871288607182,
+        "p": 0.0029840536078329094
       },
       {
         "second": 6,
-        "slope_bpm_per_point": 0.09873073555244385,
-        "ci95": 0.04493235985685607,
-        "p": 2.17911244484471e-05
+        "slope_bpm_per_point": 0.0931849981599696,
+        "ci95": 0.044840298452630135,
+        "p": 5.7897571746786876e-05
       },
       {
         "second": 7,
-        "slope_bpm_per_point": 0.08685130681303058,
-        "ci95": 0.04783365462423965,
-        "p": 0.0004264081206392219
+        "slope_bpm_per_point": 0.08141477246063442,
+        "ci95": 0.04785213809298233,
+        "p": 0.0009492626436029086
       },
       {
         "second": 8,
-        "slope_bpm_per_point": 0.07824606974110211,
-        "ci95": 0.055176314638470635,
-        "p": 0.005751719514831242
+        "slope_bpm_per_point": 0.07265089720542055,
+        "ci95": 0.055228367645629634,
+        "p": 0.010353759397495907
       },
       {
         "second": 9,
-        "slope_bpm_per_point": 0.08486335695764743,
-        "ci95": 0.051800325728084545,
-        "p": 0.0014507913149211403
+        "slope_bpm_per_point": 0.07695425275750742,
+        "ci95": 0.05151619406548359,
+        "p": 0.0036462849678027577
       }
     ],
     "valence_x_arousal_bpm": {
       "pleasant/high_arousal": {
-        "mean": -1.4554021261077914,
-        "ci95": 0.207088784987103,
-        "n": 333
+        "mean": -1.508904140199705,
+        "ci95": 0.2207077049678432,
+        "n": 334
       },
       "pleasant/low_arousal": {
-        "mean": -1.2180739514198193,
-        "ci95": 0.23727746992906118,
-        "n": 322
+        "mean": -1.2681854498168375,
+        "ci95": 0.24746331769716312,
+        "n": 323
       },
       "unpleasant/high_arousal": {
-        "mean": -2.0419286741638167,
-        "ci95": 0.2715065428880814,
-        "n": 318
+        "mean": -2.06341581795192,
+        "ci95": 0.2705879323898011,
+        "n": 319
       },
       "unpleasant/low_arousal": {
-        "mean": -1.6903014309361089,
-        "ci95": 0.3194101482680514,
-        "n": 322
+        "mean": -1.7205513617092265,
+        "ci95": 0.326810189816163,
+        "n": 323
       }
     }
   },
@@ -530,76 +530,76 @@
       "modality": "Heart rate",
       "column": "d_hr_1_10",
       "unit": "bpm",
-      "trials": 26803,
-      "participants": 336,
-      "mean_change": -1.57906,
+      "trials": 27204,
+      "participants": 337,
+      "mean_change": -1.6185,
       "converged": true,
-      "valence_b_coef": 0.02399,
-      "valence_b_ci_low": 0.0123,
-      "valence_b_ci_high": 0.03568,
-      "valence_b_p": 6e-05,
-      "valence_w_coef": 0.00072,
-      "valence_w_ci_low": -0.00646,
-      "valence_w_ci_high": 0.0079,
-      "valence_w_p": 0.84416,
-      "arousal_b_coef": -0.03015,
-      "arousal_b_ci_low": -0.0537,
-      "arousal_b_ci_high": -0.00661,
-      "arousal_b_p": 0.01207,
-      "arousal_w_coef": 0.00166,
-      "arousal_w_ci_low": -0.00379,
-      "arousal_w_ci_high": 0.00712,
-      "arousal_w_p": 0.55072
+      "valence_b_coef": 0.023,
+      "valence_b_ci_low": 0.0114,
+      "valence_b_ci_high": 0.03461,
+      "valence_b_p": 0.0001,
+      "valence_w_coef": 0.00065,
+      "valence_w_ci_low": -0.0065,
+      "valence_w_ci_high": 0.0078,
+      "valence_w_p": 0.8593,
+      "arousal_b_coef": -0.03172,
+      "arousal_b_ci_low": -0.05502,
+      "arousal_b_ci_high": -0.00842,
+      "arousal_b_p": 0.00763,
+      "arousal_w_coef": 0.00174,
+      "arousal_w_ci_low": -0.0037,
+      "arousal_w_ci_high": 0.00718,
+      "arousal_w_p": 0.53053
     },
     {
       "modality": "Breathing rate",
       "column": "d_rsp_rate",
       "unit": "breaths/min",
-      "trials": 26803,
-      "participants": 336,
-      "mean_change": -0.44948,
+      "trials": 27204,
+      "participants": 337,
+      "mean_change": -0.44846,
       "converged": true,
-      "valence_b_coef": 0.01294,
-      "valence_b_ci_low": 0.00325,
-      "valence_b_ci_high": 0.02263,
-      "valence_b_p": 0.00886,
-      "valence_w_coef": 0.00764,
-      "valence_w_ci_low": 0.00041,
-      "valence_w_ci_high": 0.01487,
-      "valence_w_p": 0.03839,
-      "arousal_b_coef": 0.06058,
-      "arousal_b_ci_low": 0.04112,
-      "arousal_b_ci_high": 0.08003,
+      "valence_b_coef": 0.01329,
+      "valence_b_ci_low": 0.00363,
+      "valence_b_ci_high": 0.02294,
+      "valence_b_p": 0.00699,
+      "valence_w_coef": 0.00802,
+      "valence_w_ci_low": 0.00083,
+      "valence_w_ci_high": 0.01522,
+      "valence_w_p": 0.02889,
+      "arousal_b_coef": 0.06204,
+      "arousal_b_ci_low": 0.0427,
+      "arousal_b_ci_high": 0.08138,
       "arousal_b_p": 0.0,
-      "arousal_w_coef": 0.00581,
-      "arousal_w_ci_low": 0.00032,
-      "arousal_w_ci_high": 0.0113,
-      "arousal_w_p": 0.03799
+      "arousal_w_coef": 0.00587,
+      "arousal_w_ci_low": 0.0004,
+      "arousal_w_ci_high": 0.01134,
+      "arousal_w_p": 0.03544
     },
     {
       "modality": "Skin conductance",
       "column": "d_gsr",
       "unit": "\u00b5S",
-      "trials": 18078,
-      "participants": 272,
-      "mean_change": -0.00015,
+      "trials": 18388,
+      "participants": 276,
+      "mean_change": -0.00019,
       "converged": true,
-      "valence_b_coef": 0.0021,
-      "valence_b_ci_low": -0.00792,
-      "valence_b_ci_high": 0.01213,
-      "valence_b_p": 0.68127,
-      "valence_w_coef": -0.00222,
-      "valence_w_ci_low": -0.01091,
-      "valence_w_ci_high": 0.00647,
-      "valence_w_p": 0.61665,
-      "arousal_b_coef": 0.05051,
-      "arousal_b_ci_low": 0.02982,
-      "arousal_b_ci_high": 0.07119,
+      "valence_b_coef": 0.00235,
+      "valence_b_ci_low": -0.00771,
+      "valence_b_ci_high": 0.01241,
+      "valence_b_p": 0.64688,
+      "valence_w_coef": -0.00193,
+      "valence_w_ci_low": -0.01057,
+      "valence_w_ci_high": 0.00672,
+      "valence_w_p": 0.66254,
+      "arousal_b_coef": 0.05015,
+      "arousal_b_ci_low": 0.02944,
+      "arousal_b_ci_high": 0.07086,
       "arousal_b_p": 0.0,
-      "arousal_w_coef": 0.01149,
-      "arousal_w_ci_low": 0.00484,
-      "arousal_w_ci_high": 0.01813,
-      "arousal_w_p": 0.0007
+      "arousal_w_coef": 0.01159,
+      "arousal_w_ci_low": 0.00497,
+      "arousal_w_ci_high": 0.01821,
+      "arousal_w_p": 0.0006
     },
     {
       "modality": "Pupil diameter",
@@ -630,220 +630,220 @@
       "modality": "EEG alpha power",
       "column": "d_alpha",
       "unit": "log10 \u00b5V\u00b2/Hz",
-      "trials": 25416,
-      "participants": 335,
-      "mean_change": -0.18202,
+      "trials": 25797,
+      "participants": 336,
+      "mean_change": -0.18406,
       "converged": true,
-      "valence_b_coef": 0.00817,
-      "valence_b_ci_low": -0.00525,
-      "valence_b_ci_high": 0.02159,
-      "valence_b_p": 0.23282,
-      "valence_w_coef": 0.00215,
-      "valence_w_ci_low": -0.00519,
-      "valence_w_ci_high": 0.00949,
-      "valence_w_p": 0.56578,
-      "arousal_b_coef": -0.05609,
-      "arousal_b_ci_low": -0.08313,
-      "arousal_b_ci_high": -0.02905,
-      "arousal_b_p": 5e-05,
-      "arousal_w_coef": -0.00275,
-      "arousal_w_ci_low": -0.00833,
-      "arousal_w_ci_high": 0.00283,
-      "arousal_w_p": 0.33411
+      "valence_b_coef": 0.00847,
+      "valence_b_ci_low": -0.00485,
+      "valence_b_ci_high": 0.0218,
+      "valence_b_p": 0.21255,
+      "valence_w_coef": 0.0017,
+      "valence_w_ci_low": -0.00561,
+      "valence_w_ci_high": 0.00901,
+      "valence_w_p": 0.64842,
+      "arousal_b_coef": -0.05603,
+      "arousal_b_ci_low": -0.0828,
+      "arousal_b_ci_high": -0.02926,
+      "arousal_b_p": 4e-05,
+      "arousal_w_coef": -0.00288,
+      "arousal_w_ci_low": -0.00845,
+      "arousal_w_ci_high": 0.00268,
+      "arousal_w_p": 0.31035
     }
   ],
   "multimodal_prediction": [
     {
       "target": "valence",
       "signals": "Heart rate",
-      "auc": 0.5376,
-      "trials": 16975
+      "auc": 0.5374,
+      "trials": 16976
     },
     {
       "target": "valence",
       "signals": "Breathing rate",
-      "auc": 0.4934,
-      "trials": 16975
+      "auc": 0.4903,
+      "trials": 16976
     },
     {
       "target": "valence",
       "signals": "Skin conductance",
-      "auc": 0.5011,
-      "trials": 16975
+      "auc": 0.5004,
+      "trials": 16976
     },
     {
       "target": "valence",
       "signals": "Pupil diameter",
-      "auc": 0.502,
-      "trials": 16975
+      "auc": 0.501,
+      "trials": 16976
     },
     {
       "target": "valence",
       "signals": "EEG alpha power",
-      "auc": 0.5132,
-      "trials": 16975
+      "auc": 0.5136,
+      "trials": 16976
     },
     {
       "target": "valence",
       "signals": "All combined",
-      "auc": 0.5354,
-      "trials": 16975
+      "auc": 0.5366,
+      "trials": 16976
     },
     {
       "target": "arousal",
       "signals": "Heart rate",
-      "auc": 0.5012,
-      "trials": 16975
+      "auc": 0.4933,
+      "trials": 16976
     },
     {
       "target": "arousal",
       "signals": "Breathing rate",
-      "auc": 0.5215,
-      "trials": 16975
+      "auc": 0.5152,
+      "trials": 16976
     },
     {
       "target": "arousal",
       "signals": "Skin conductance",
-      "auc": 0.5246,
-      "trials": 16975
+      "auc": 0.5192,
+      "trials": 16976
     },
     {
       "target": "arousal",
       "signals": "Pupil diameter",
-      "auc": 0.4982,
-      "trials": 16975
+      "auc": 0.4896,
+      "trials": 16976
     },
     {
       "target": "arousal",
       "signals": "EEG alpha power",
-      "auc": 0.5219,
-      "trials": 16975
+      "auc": 0.5169,
+      "trials": 16976
     },
     {
       "target": "arousal",
       "signals": "All combined",
-      "auc": 0.5361,
-      "trials": 16975
+      "auc": 0.5345,
+      "trials": 16976
     }
   ],
   "prediction": {
     "valence": [
       {
         "model": "heart (mean)",
-        "auc": 0.533,
-        "ci_low": 0.5249,
-        "ci_high": 0.5402
+        "auc": 0.5328,
+        "ci_low": 0.5254,
+        "ci_high": 0.5395
       },
       {
         "model": "heart (curve shape)",
-        "auc": 0.5319,
-        "ci_low": 0.5242,
-        "ci_high": 0.5381
+        "auc": 0.5323,
+        "ci_low": 0.5251,
+        "ci_high": 0.539
       },
       {
         "model": "breathing",
         "auc": 0.5181,
-        "ci_low": 0.5116,
-        "ci_high": 0.5267
+        "ci_low": 0.5107,
+        "ci_high": 0.5269
       },
       {
         "model": "heart + breathing",
-        "auc": 0.5324,
-        "ci_low": 0.5237,
-        "ci_high": 0.5405
+        "auc": 0.5331,
+        "ci_low": 0.5259,
+        "ci_high": 0.541
       },
       {
         "model": "video only (no physiology)",
-        "auc": 0.9094,
-        "ci_low": 0.9014,
-        "ci_high": 0.9171
+        "auc": 0.9093,
+        "ci_low": 0.9009,
+        "ci_high": 0.9182
       }
     ],
     "arousal": [
       {
         "model": "heart (mean)",
-        "auc": 0.5043,
-        "ci_low": 0.4953,
-        "ci_high": 0.5122
+        "auc": 0.5048,
+        "ci_low": 0.4965,
+        "ci_high": 0.5123
       },
       {
         "model": "heart (curve shape)",
-        "auc": 0.5021,
-        "ci_low": 0.494,
-        "ci_high": 0.5094
+        "auc": 0.4995,
+        "ci_low": 0.4922,
+        "ci_high": 0.507
       },
       {
         "model": "breathing",
-        "auc": 0.516,
-        "ci_low": 0.5074,
-        "ci_high": 0.524
+        "auc": 0.5167,
+        "ci_low": 0.5092,
+        "ci_high": 0.5253
       },
       {
         "model": "heart + breathing",
-        "auc": 0.5153,
-        "ci_low": 0.5078,
-        "ci_high": 0.522
+        "auc": 0.5136,
+        "ci_low": 0.5063,
+        "ci_high": 0.5202
       },
       {
         "model": "video only (no physiology)",
-        "auc": 0.7337,
-        "ci_low": 0.718,
-        "ci_high": 0.747
+        "auc": 0.734,
+        "ci_low": 0.7191,
+        "ci_high": 0.7473
       }
     ]
   },
   "per_participant_auc": {
     "valence": {
-      "median": 0.5390804305449615,
-      "q25": 0.48542152292152285,
-      "q75": 0.5886060803308191
+      "median": 0.5368852459016393,
+      "q25": 0.48569023569023567,
+      "q75": 0.5892857142857142
     },
     "arousal": {
-      "median": 0.5194375516956162,
-      "q25": 0.4625420875420875,
-      "q75": 0.5674871355060034
+      "median": 0.5136570714400903,
+      "q25": 0.45791035353535353,
+      "q75": 0.5664140222984564
     }
   },
   "video_level_spearman": {
     "d_hr_min_vs_valence": {
-      "rho": 0.3243908484693373,
-      "p": 1.957295407707981e-07
+      "rho": 0.31134671307053474,
+      "p": 6.266714006501835e-07
     },
     "d_hr_min_vs_arousal": {
-      "rho": -0.24924318300441528,
-      "p": 7.754528588464116e-05
+      "rho": -0.24191099566122484,
+      "p": 0.00012712069089612743
     },
     "d_rsp_rate_vs_valence": {
-      "rho": 0.02588634545355616,
-      "p": 0.6862044291312812
+      "rho": 0.03389000509851417,
+      "p": 0.596813303506681
     },
     "d_rsp_rate_vs_arousal": {
-      "rho": 0.3073315827762921,
-      "p": 8.86776089368398e-07
+      "rho": 0.3150200615449102,
+      "p": 4.540869330095725e-07
     }
   },
   "breathing_control": {
     "within_person_decel_vs_valence_controlling_breathing": {
-      "median_rho": 0.05742375993828812,
-      "p_wilcoxon": 1.8664410984515123e-12,
-      "n": 336
+      "median_rho": 0.05259520416134227,
+      "p_wilcoxon": 6.0029123703814755e-12,
+      "n": 337
     },
     "video_level_decel_regression": {
       "valence": {
-        "beta": 0.1551738766599428,
-        "p": 0.015041254758353112
+        "beta": 0.1372971509882935,
+        "p": 0.032517575945556126
       },
       "arousal": {
-        "beta": -0.2186812391885834,
-        "p": 0.0011105836292104598
+        "beta": -0.2263251447228439,
+        "p": 0.0008475075566838787
       },
       "d_rsp_rate": {
-        "beta": 0.3958569213576064,
-        "p": 1.1484996589305162e-08
+        "beta": 0.40473135496653,
+        "p": 8.961630565005467e-09
       },
       "r_rsp_amp": {
-        "beta": 0.25913086310177486,
-        "p": 9.985615436633886e-05
+        "beta": 0.24304376822836027,
+        "p": 0.00030590682463383875
       }
     }
   }

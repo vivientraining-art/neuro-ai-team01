@@ -434,7 +434,7 @@ def figures(t, v, auc, out):
     ax.set_xlim(-3, 13.5)
     ax.set_xlabel("Time from video onset (s)")
     ax.set_ylabel("Heart rate vs before the video (bpm)")
-    ax.set_title("Heart rate slows down after every video, more when it is unpleasant", loc="left")
+    ax.set_title("Heart rate slows down after every video, most of all when it is unpleasant", loc="left")
     ax.legend(frameon=False, loc="lower left", fontsize=9)
     fig.text(0.01, 0.01, f"{t.participant_id.nunique()} participants - mean of individual curves - band = 95% CI",
              color=T2, fontsize=8)
