@@ -1,9 +1,12 @@
 """Team 01 - Vivien Strudel
-Question: can heart rate and breathing tell whether a 10 s video activated someone?
+Question: during a 10-second video, does lower valence reduce heart rate?
 
 Step 1 (this file): for every emotion-video trial, extract
   - the heart-rate curve second by second, from 3 s before to 10 s after video onset
   - breathing rate and breathing amplitude, before and during the video
+  - for the brief comparison with other modalities, with the same windows:
+      skin conductance (GSR, microsiemens), pupil diameter (mm, both eyes),
+      posterior EEG alpha power (8-12 Hz, channels O1 O2 POz PO3 PO4 PO7 PO8)
   - simple signal-quality checks
 and write one row per trial in trials.csv.
 
@@ -22,6 +25,7 @@ import mne
 import neurokit2 as nk
 import numpy as np
 import pandas as pd
+from scipy.signal import welch
 
 # ---------------------------------------------------------------- settings
 TASK = "emotion-video"          # which recording to read
@@ -31,7 +35,11 @@ PRE_S = 3                       # seconds before onset used as baseline (prepara
 RESP_PRE_S = 5                  # breathing needs a longer baseline: one breath is ~3-4 s
 VIDEO_S = 10                    # video duration
 MAX_FILES = int(os.environ.get("MAX_FILES", "0"))   # 0 = all files (put "5" for a quick test)
-WORKERS = int(os.environ.get("WORKERS", str(min(32, os.cpu_count() or 1))))
+WORKERS = int(os.environ.get("WORKERS", str(min(16, os.cpu_count() or 1))))  # ~1 GB RAM per worker
+EEG_POSTERIOR = ["O1", "O2", "POz", "PO3", "PO4", "PO7", "PO8"]
+ALPHA = (8, 12)          # Hz
+BROAD = (1, 40)          # Hz, used to flag artefacts
+
 
 
 def heart_and_breath(bdf: Path):
@@ -50,6 +58,55 @@ def heart_and_breath(bdf: Path):
         "rsp_amp": rsp_sig["RSP_Amplitude"].to_numpy(),
         "n": len(ecg),
     }
+
+
+def other_signals(bdf: Path):
+    """Skin conductance, pupil and posterior EEG, read with the HABS loader.
+
+    The loader converts GSR to microsiemens and places the lower-rate eye-tracking
+    samples on the 1 kHz timeline (NaN between eye-tracking samples)."""
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from bdf_loader import load_bdf
+    _, df, _ = load_bdf(bdf)
+    gsr = np.array(df["GSR"], dtype=float, copy=True)
+    gsr = nk.signal_filter(np.nan_to_num(gsr, nan=np.nanmedian(gsr)), sampling_rate=FS, highcut=3, method="butterworth", order=4)
+    left, right = (np.array(df[c], dtype=float, copy=True) for c in ("pupildiameter_le", "pupildiameter_ri"))
+    left[(left <= 0.5) | (left > 9)] = np.nan          # blinks and tracking losses
+    right[(right <= 0.5) | (right > 9)] = np.nan
+    pupil = np.nanmean(np.vstack([left, right]), axis=0)
+    eeg = df[[c for c in EEG_POSTERIOR if c in df.columns]].to_numpy(dtype=float).T
+    n_eye = np.sum(~np.isnan(df["pupildiameter_le"].to_numpy(dtype=float)))
+    eye_rate = n_eye / (len(df) / FS) if len(df) else np.nan
+    del df
+    return {"gsr": gsr, "pupil": pupil, "eeg": eeg, "eye_rate": eye_rate}
+
+
+def band_power(eeg, start_s, end_s, band):
+    """log10 mean power in a frequency band, averaged over channels (Welch, 1 s segments)."""
+    a, b = int(round(start_s * FS)), int(round(end_s * FS))
+    if a < 0 or b > eeg.shape[1] or b - a < FS:
+        return np.nan
+    seg = eeg[:, a:b]
+    if np.isnan(seg).any():
+        return np.nan
+    f, p = welch(seg - seg.mean(axis=1, keepdims=True), fs=FS, nperseg=FS, axis=1)
+    m = (f >= band[0]) & (f <= band[1])
+    return float(np.log10(p[:, m].mean()))
+
+
+def valid_share(x, start_s, end_s, rate):
+    a, b = int(round(start_s * FS)), int(round(end_s * FS))
+    if a < 0 or b > len(x) or not rate:
+        return 0.0
+    return float(np.sum(~np.isnan(x[a:b])) / ((end_s - start_s) * rate))
+
+
+def window_max(x, start_s, end_s):
+    a, b = int(round(start_s * FS)), int(round(end_s * FS))
+    if a < 0 or b > len(x) or b <= a:
+        return np.nan
+    return float(np.nanmax(x[a:b]))
 
 
 def window_mean(x, start_s, end_s):
@@ -77,6 +134,7 @@ def one_recording(bdf: Path) -> list[dict]:
 
     s = heart_and_breath(bdf)
     duration = s["n"] / FS
+    o = other_signals(bdf)
 
     rows = []
     trials = [e for e in meta["events"] if e.get("trial_type") == TRIAL_TYPE]
@@ -105,6 +163,20 @@ def one_recording(bdf: Path) -> list[dict]:
         row["rsp_rate_video"] = window_mean(s["rsp_rate"], t0, t0 + VIDEO_S)
         row["rsp_amp_pre"] = window_mean(s["rsp_amp"], t0 - RESP_PRE_S, t0)
         row["rsp_amp_video"] = window_mean(s["rsp_amp"], t0, t0 + VIDEO_S)
+        # skin conductance (microsiemens): tonic change and largest rise (phasic response)
+        row["gsr_pre"] = window_mean(o["gsr"], t0 - PRE_S, t0)
+        row["gsr_video"] = window_mean(o["gsr"], t0 + 1, t0 + VIDEO_S)
+        row["gsr_max_video"] = window_max(o["gsr"], t0 + 1, t0 + VIDEO_S)
+        # pupil diameter (mm), mean of both eyes
+        row["pupil_pre"] = window_mean(o["pupil"], t0 - PRE_S, t0)
+        row["pupil_video"] = window_mean(o["pupil"], t0 + 1, t0 + VIDEO_S)
+        row["pupil_valid_pre"] = valid_share(o["pupil"], t0 - PRE_S, t0, o["eye_rate"])
+        row["pupil_valid_video"] = valid_share(o["pupil"], t0 + 1, t0 + VIDEO_S, o["eye_rate"])
+        # posterior EEG, log10 power
+        row["alpha_pre"] = band_power(o["eeg"], t0 - PRE_S, t0, ALPHA)
+        row["alpha_video"] = band_power(o["eeg"], t0 + 1, t0 + VIDEO_S, ALPHA)
+        row["broad_pre"] = band_power(o["eeg"], t0 - PRE_S, t0, BROAD)
+        row["broad_video"] = band_power(o["eeg"], t0 + 1, t0 + VIDEO_S, BROAD)
         # quality
         row["beat_quality"] = beat_quality(s["rpeaks"], t0 - PRE_S, t0 + VIDEO_S)
         rows.append(row)
@@ -112,6 +184,8 @@ def one_recording(bdf: Path) -> list[dict]:
 
 
 def process(data_dir: Path, out_dir: Path) -> None:
+    import time
+    start = time.time()
     files = sorted(data_dir.glob(f"CURATED/P*/P*_task-{TASK}_multimodal.bdf"))
     if MAX_FILES:
         files = files[:MAX_FILES]
@@ -141,8 +215,13 @@ def process(data_dir: Path, out_dir: Path) -> None:
     print(f"wrote trials.csv: {len(trials)} trials from {len(files) - len(errors)} recordings, "
           f"{len(errors)} errors", flush=True)
 
-    # Step 2: analysis (skipped on the sample, which has no emotion-video recordings)
-    if len(trials) and trials["participant_id"].nunique() >= 20:
+    # Step 2: analysis (skipped on the sample, which has no emotion-video recordings, and skipped
+    # when the extraction took so long that the 1 h job limit could be reached; then run
+    # "python analysis.py trials.csv results/" separately)
+    elapsed_min = (time.time() - start) / 60
+    if elapsed_min > 30:
+        print(f"extraction took {elapsed_min:.0f} min: analysis skipped to stay under the time limit", flush=True)
+    elif len(trials) and trials["participant_id"].nunique() >= 20:
         import sys
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         from analysis import run
