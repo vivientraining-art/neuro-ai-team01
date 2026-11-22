@@ -143,6 +143,17 @@ def valence_analysis(t: pd.DataFrame) -> dict:
         d = between_within(t.dropna(subset=[f]))
         d["c"] = d[f] - d.groupby("participant_id")[f].transform("mean")
         out["between_within"][f] = fit_between_within(d, "c")
+    # breathing control: same heart-rate model with breathing rate and amplitude change added
+    import statsmodels.api as sm
+    d = between_within(t.dropna(subset=["d_hr_1_10", "d_rsp_rate", "r_rsp_amp"]))
+    for c in ["d_hr_1_10", "d_rsp_rate", "r_rsp_amp"]:
+        d[c + "_c"] = d[c] - d.groupby("participant_id")[c].transform("mean")
+    m = sm.MixedLM.from_formula("d_hr_1_10_c ~ valence_meta_b + valence_meta_w + arousal_meta_b + arousal_meta_w"
+                                " + d_rsp_rate_c + r_rsp_amp_c", groups=d.video, data=d).fit(method="powell", maxiter=5000)
+    out["between_within"]["d_hr_1_10_breathing_controlled"] = {
+        "converged": bool(m.converged),
+        **{k.replace("_meta", ""): {"coef": float(m.params[k]), "p": float(m.pvalues[k])}
+           for k in ["valence_meta_b", "valence_meta_w", "arousal_meta_b", "arousal_meta_w"]}}
     # (c) time course: second by second, slope of heart-rate change on valence inside each participant
     tc = []
     for k in range(-3, 10):

@@ -1,0 +1,13 @@
+target,signals,auc,trials
+valence,Heart rate,0.5376117957020115,16975
+valence,Breathing rate,0.49336431885503695,16975
+valence,Skin conductance,0.5011373156436548,16975
+valence,Pupil diameter,0.5020267515799819,16975
+valence,EEG alpha power,0.5131571087266275,16975
+valence,All combined,0.5353698102838145,16975
+arousal,Heart rate,0.5012341656708428,16975
+arousal,Breathing rate,0.5215475999347041,16975
+arousal,Skin conductance,0.5246331612882644,16975
+arousal,Pupil diameter,0.4982326350637612,16975
+arousal,EEG alpha power,0.5219258013694811,16975
+arousal,All combined,0.5361199190378125,16975
