@@ -8,15 +8,15 @@ After each 10-second video, participants rated two things:
 - **valence**: how pleasant it felt (1 = very unpleasant, 9 = very pleasant);
 - **arousal**: how activating it felt (1 = calm, 9 = very activated).
 
-> **During a 10-second video, do more unpleasant videos reduce heart rate more?**
-> Secondary: what does arousal do, what happens to breathing, and how do the other signals compare?
+> **Does the heart slow down when a video feels unpleasant?**
+> We look at 10-second clips. Secondary questions: what is the role of arousal, how does breathing respond, and what do the other signals reveal?
 
 We focus on **heart rate** (ECG) and **breathing**, two signals a simple chest strap can record, and briefly compare them with skin conductance, pupil diameter and EEG.
 
-**Short answer: yes.**
+**Short answer: yes, it does.**
 - Unpleasant videos slow the heart **1.1 bpm more** than calm videos (95% CI 0.9–1.3, p < 0.001; 336 participants, 26,803 trials).
-- The effect is carried by the **content of the videos**: for each point lower in a video's mean valence, heart rate drops **0.095 bpm more** (p = 0.0002). More **activating** videos also slow the heart more (p = 0.007).
-- **Within a video**, a viewer who rates it more unpleasant than others does **not** show a slower heart (p = 0.34).
+- The effect lies in the **content of the videos**: each point lost on a video's mean valence brings an extra drop of **0.095 bpm** (p = 0.0002). Intense, **activating** videos deepen the slowdown as well (p = 0.007).
+- **Within a video**, a viewer who finds it harsher than others does **not** show a slower heart (p = 0.34).
 - The effect starts **2 seconds** after onset and is unchanged when breathing is controlled.
 - **Breathing** follows arousal. Among five signals, **the heart is the only one that clearly tracks valence**; breathing, skin conductance, pupil and EEG alpha track arousal.
 - The effect is real across people, but **too small to read one person's feeling from one video**, even with all five signals combined.
@@ -45,9 +45,9 @@ We focus on **heart rate** (ECG) and **breathing**, two signals a simple chest s
 
 ![heart rate curve](results/fig1_heart_rate_curve.png)
 
-After every video, heart rate drops by 1.5–3 bpm. Unpleasant videos (fear, disgust, anger) slow the heart **1.07 bpm more than calm videos** (95% CI 0.86–1.29, p < 0.001) and 0.74 bpm more than pleasant activating videos (0.52–0.95, p < 0.001).
+After every video, heart rate drops by 1.5–3 bpm. Unpleasant videos (fear, disgust, anger) slow the heart by **an extra 1.07 bpm compared with calm videos** (95% CI 0.86–1.29, p < 0.001) and 0.74 bpm more than pleasant activating videos (0.52–0.95, p < 0.001).
 
-### 2. The more unpleasant, the more the heart slows
+### 2. The more unpleasant the video, the slower the heart
 
 ![dose response](results/fig4_valence_dose_response.png)
 
@@ -60,7 +60,7 @@ Heart-rate change vs each participant's own average: −0.39 bpm for ratings 1�
 | **Valence** | **+0.095**, p = 0.0002 | +0.016, p = 0.34 |
 | **Arousal** | **−0.137**, p = 0.007 | +0.004, p = 0.75 |
 
-Videos that are, on average, more unpleasant **or** more activating slow the heart more. But within the same video, a viewer who rates it more unpleasant (or more activating) than others does not show a different heart response. The heart reacts to **what the video is**, not to each viewer's nuance of feeling. This explains why individual prediction fails (check 2).
+Videos that are, on average, unpleasant **or** intense deepen the slowdown. Within the same video, however, a viewer who rates it differently from others shows no different heart response. The heart reacts to **what the video is**, not to each viewer's nuance of feeling. This explains why individual prediction fails (check 2).
 
 | Mean heart-rate change (bpm) | Calm (arousal < 5) | Activating (arousal ≥ 5) |
 |---|---|---|
@@ -95,7 +95,7 @@ Same windows and same model for every signal, on outcomes standardised inside ea
 | Pupil diameter | −0.007, n.s. | +0.019, p = 0.016 |
 | EEG alpha power | +0.008, n.s. | **−0.056, p < 0.001** |
 
-The heart is the only signal that clearly carries **valence**. Breathing, skin conductance, pupil and EEG alpha carry **arousal**; skin conductance is the only one that also follows each viewer's own arousal within a video. EEG alpha drops more for activating videos, a classic sign of increased attention.
+The heart is the only signal that clearly carries **valence**. Breathing, skin conductance, pupil and EEG alpha carry **arousal**; skin conductance is the only one that also follows each viewer's own arousal within a video. EEG alpha falls further for activating videos, a classic sign of increased attention.
 
 ### Check 1. Is it just breathing? No
 
@@ -132,7 +132,7 @@ After every video the heart slows: the classic orienting account of attentive in
 
 ## Take-home message
 
-**More unpleasant videos reduce heart rate more**, and so do more activating ones: a freezing-like, attention-driven response that starts 2 s after onset and is shared by viewers. The heart is the only one of five signals that carries valence; the others carry arousal. These effects are clear across hundreds of people but far too small to read one person's feeling from one video.
+**The heart slows down when a video feels unpleasant**, and intense videos deepen this slowdown: a freezing-like, attention-driven response that starts 2 s after onset and is shared by viewers. The heart is the only one of five signals that carries valence; the others carry arousal. These effects are clear across hundreds of people but far too small to read one person's feeling from one video.
 
 ## Why it matters for HABS
 
