@@ -40,7 +40,7 @@ We use only **heart rate** (ECG) and **breathing**: two signals a simple chest s
    - mixed models: `heart-rate change ~ valence + arousal`, with random intercepts for **participants and videos** (crossed). Including videos tests whether the effect generalises to other videos, not only to other people;
    - time course: the same valence effect, second by second;
    - valence × arousal: unpleasant/pleasant × low/high arousal;
-   - breathing control: the model again, with breathing rate and amplitude added.
+   - breathing control: the same model, with breathing rate and amplitude added.
 6. **Check — prediction**: can we guess one person's rating for one video? Logistic regression, always **tested on participants never seen in training** (5-fold GroupKFold). Baselines: chance (AUC 0.5) and **video only** (how the same video was rated by the training participants, no physiology).
 
 ## Results
@@ -86,7 +86,7 @@ Same picture when each video is averaged over ~100 viewers (246 videos): deceler
 
 ### Check 1. Is it just breathing? No
 
-Breathing changes heart rate mechanically (respiratory sinus arrhythmia). With breathing rate and amplitude added to the model, the valence effect stays almost the same: **+0.076 bpm per point** (p = 8 × 10⁻¹²) instead of +0.081. Breathing explains part of the heart-rate change, but not the valence effect.
+Breathing changes heart rate mechanically (respiratory sinus arrhythmia). With breathing rate and amplitude added to the same model (participants and videos as random effects), the valence effect stays almost the same: **+0.051 bpm per point** (p = 0.0004) instead of +0.055. Breathing explains part of the heart-rate change, but not the valence effect.
 
 ### Check 2. Can we read one person from one video? No
 

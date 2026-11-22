@@ -127,11 +127,15 @@ def valence_analysis(t: pd.DataFrame) -> dict:
     # (b2) crossed random effects: participants AND videos. Tests whether the effect generalises
     # to other videos, not only to other people (the stimulus is a random sample too).
     import statsmodels.api as sm
-    for f in ["d_hr_1_10", "d_rsp_rate"]:
-        m = sm.MixedLM.from_formula(f"{f} ~ valence_meta + arousal_meta", groups=np.ones(len(t)),
+    crossed = {"d_hr_1_10 ~ valence + arousal, crossed participant + video": "d_hr_1_10 ~ valence_meta + arousal_meta",
+               "d_hr_1_10 ~ valence + arousal + breathing, crossed participant + video":
+                   "d_hr_1_10 ~ valence_meta + arousal_meta + d_rsp_rate + r_rsp_amp",
+               "d_rsp_rate ~ valence + arousal, crossed participant + video": "d_rsp_rate ~ valence_meta + arousal_meta"}
+    for name, formula in crossed.items():
+        m = sm.MixedLM.from_formula(formula, groups=np.ones(len(t)),
                                     vc_formula={"participant": "0 + C(participant_id)", "video": "0 + C(video)"},
                                     data=t).fit(method="lbfgs")
-        out["mixed_models"][f"{f} ~ valence + arousal, crossed participant + video"] = {
+        out["mixed_models"][name] = {
             k: {"coef_per_point": float(m.params[k]), "p": float(m.pvalues[k])} for k in ["valence_meta", "arousal_meta"]}
     # (c) time course: second by second, slope of heart-rate change on valence inside each participant
     tc = []
