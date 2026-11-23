@@ -46,7 +46,7 @@ We focus on **heart rate** (ECG) and **breathing**, two signals a simple chest s
 
 ![heart rate curve](results/fig1_heart_rate_curve.png)
 
-After every video, heart rate drops by 1.5–3 bpm. Unpleasant videos (fear, disgust, anger) slow the heart by **an extra 1.08 bpm compared with calm videos** (95% CI 0.86–1.29, p < 0.001) and 0.72 bpm more than pleasant activating videos (0.50–0.94, p < 0.001).
+After every video, heart rate drops by 1.5–3 bpm. Unpleasant videos (fear, disgust, anger) slow the heart by **an extra 1.08 bpm compared with calm videos** (95% CI 0.86–1.29, p < 0.001) and 0.72 bpm more than pleasant activating videos (0.50–0.94, p < 0.001). In effect-size terms (unpleasant vs calm), Cohen's d was 0.20 for a single trial (small: about 1 bpm against a trial-to-trial spread of 5 bpm) but 0.54 for a participant's average over many videos (medium). The effect is small in one trial and clear once several trials are averaged.
 
 ### 2. The more unpleasant the video, the slower the heart
 

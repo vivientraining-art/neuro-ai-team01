@@ -91,9 +91,15 @@ def contrasts(t: pd.DataFrame) -> dict:
         for a, b in [("unpleasant", "calm"), ("unpleasant", "pleasant_activating"), ("pleasant_activating", "calm")]:
             d = (pp[a] - pp[b]).dropna()
             ci = 1.96 * d.std() / np.sqrt(len(d))
+            # Cohen's d at two levels: one trial (pooled trial SD) and one person (mean of ~25 trials, d_z)
+            xa = t.loc[t.video_type == a, metric].dropna()
+            xb = t.loc[t.video_type == b, metric].dropna()
+            sd = np.sqrt(((len(xa) - 1) * xa.var() + (len(xb) - 1) * xb.var()) / (len(xa) + len(xb) - 2))
             out[f"{metric}: {a} - {b}"] = {"difference": float(d.mean()), "ci95_low": float(d.mean() - ci),
                                            "ci95_high": float(d.mean() + ci), "unit": unit,
-                                           "p_ttest": float(stats.ttest_1samp(d, 0).pvalue), "n": int(len(d))}
+                                           "p_ttest": float(stats.ttest_1samp(d, 0).pvalue), "n": int(len(d)),
+                                           "cohen_d_trial": float((xa.mean() - xb.mean()) / sd),
+                                           "cohen_dz_participant": float(d.mean() / d.std())}
     return out
 
 

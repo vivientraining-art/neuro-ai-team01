@@ -29,7 +29,9 @@
       "ci95_high": -0.8617260080816251,
       "unit": "bpm",
       "p_ttest": 2.8999506752581186e-20,
-      "n": 337
+      "n": 337,
+      "cohen_d_trial": -0.19588023542188102,
+      "cohen_dz_participant": -0.5363650357710573
     },
     "d_hr_1_10: unpleasant - pleasant_activating": {
       "difference": -0.7182950866722052,
@@ -37,7 +39,9 @@
       "ci95_high": -0.49845792583705406,
       "unit": "bpm",
       "p_ttest": 5.098611619018424e-10,
-      "n": 337
+      "n": 337,
+      "cohen_d_trial": -0.12364651146659658,
+      "cohen_dz_participant": -0.34885335987435245
     },
     "d_hr_1_10: pleasant_activating - calm": {
       "difference": -0.35759619332232656,
@@ -45,7 +49,9 @@
       "ci95_high": -0.12503582721580805,
       "unit": "bpm",
       "p_ttest": 0.0027761465929332066,
-      "n": 337
+      "n": 337,
+      "cohen_d_trial": -0.07399302823576646,
+      "cohen_dz_participant": -0.16417170383373186
     },
     "d_rsp_rate: unpleasant - calm": {
       "difference": 0.0658177439297368,
@@ -53,7 +59,9 @@
       "ci95_high": 0.24626719270558342,
       "unit": "breaths/min",
       "p_ttest": 0.47516907416348814,
-      "n": 337
+      "n": 337,
+      "cohen_d_trial": 0.03558580488611426,
+      "cohen_dz_participant": 0.038942923619956694
     },
     "d_rsp_rate: unpleasant - pleasant_activating": {
       "difference": -0.29157122763418186,
@@ -61,7 +69,9 @@
       "ci95_high": -0.12090082983819558,
       "unit": "breaths/min",
       "p_ttest": 0.0009049034553315057,
-      "n": 337
+      "n": 337,
+      "cohen_d_trial": -0.08399070719010047,
+      "cohen_dz_participant": -0.18240115565201767
     },
     "d_rsp_rate: pleasant_activating - calm": {
       "difference": 0.35738897156391874,
@@ -69,7 +79,9 @@
       "ci95_high": 0.5464412996452992,
       "unit": "breaths/min",
       "p_ttest": 0.00024687705807123706,
-      "n": 337
+      "n": 337,
+      "cohen_d_trial": 0.11923027543289072,
+      "cohen_dz_participant": 0.20183674690370915
     }
   },
   "mean_curve_bpm": {
