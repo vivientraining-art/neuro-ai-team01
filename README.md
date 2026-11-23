@@ -8,7 +8,8 @@ After each 10-second video, participants rated two things:
 - **valence**: how pleasant it felt (1 = very unpleasant, 9 = very pleasant);
 - **arousal**: how activating it felt (1 = calm, 9 = very activated).
 
-> **Does the heart slow down when a video feels unpleasant?**
+> **Does negative emotional valence slow the heart down?**
+> Valence is how pleasant or unpleasant a video feels.
 > We look at 10-second clips. Secondary questions: what is the role of arousal, how does breathing respond, and what do the other signals reveal?
 
 We focus on **heart rate** (ECG) and **breathing**, two signals a simple chest strap can record, and briefly compare them with skin conductance, pupil diameter and EEG.
