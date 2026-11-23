@@ -122,6 +122,8 @@ After every video the heart slows: the classic orienting account of attentive in
 
 **What heart rate alone cannot tell:** a slower heart can come from more vagal braking or from less sympathetic drive (for disgust, sympathetic withdrawal has been proposed). Fear is often associated with heart-rate increase in longer films and imagery (Kreibig, 2010); our short clips behave like the picture-viewing paradigm. Breathing is regulated in the brainstem but strongly modulated by emotional centres such as the amygdala (Homma & Masaoka, 2008); it follows arousal, as in film-clip studies (Gomez et al., 2005).
 
+**Why one person cannot be read:** in the taxonomy of Cacioppo & Tassinary (1990), reading a mental state from the body needs a one-to-one relation (a *marker*). Here the relation is many-to-many: unpleasant content, intense content, attention and breathing all slow the heart, and one emotion moves several signals. Cardiac deceleration is an *outcome*: it reliably follows unpleasant content in this context, but cannot reveal the emotion on its own. This explains the near-chance prediction, and why knowing the video (the context) predicts so well.
+
 ## Limits
 
 - 10-second windows are short for cardiac measures; heart-rate variability was not used.
@@ -166,6 +168,7 @@ The code was written with the help of an AI assistant (Claude). The research que
 
 ## References
 
+- Cacioppo, J. T., & Tassinary, L. G. (1990). Inferring psychological significance from physiological signals. *American Psychologist*, 45(1), 16–28.
 - Bradley, M. M., Codispoti, M., Cuthbert, B. N., & Lang, P. J. (2001). Emotion and motivation I: Defensive and appetitive reactions in picture processing. *Emotion*, 1(3), 276–298.
 - Gomez, P., Zimmermann, P., Guttormsen-Schär, S., & Danuser, B. (2005). Respiratory responses associated with affective processing of film stimuli. *Biological Psychology*, 68(3), 223–235.
 - Graham, F. K., & Clifton, R. K. (1966). Heart-rate change as a component of the orienting response. *Psychological Bulletin*, 65(5), 305–320.
