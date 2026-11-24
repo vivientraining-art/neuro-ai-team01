@@ -10,7 +10,7 @@ After each 10-second video, participants rated two things:
 
 > **Does negative emotional valence slow the heart down?**
 > Valence is how pleasant or unpleasant a video feels.
-> We look at 10-second clips. Secondary questions: what is the role of arousal, how does breathing respond, and what do the other signals reveal?
+> We look at 10-second clips. Arousal has well-known bodily markers (skin conductance, pupil, breathing); valence has far fewer. So we start from arousal and ask which signal carries valence.
 
 We focus on **heart rate** (ECG) and **breathing**, two signals a simple chest strap can record, and briefly compare them with skin conductance, pupil diameter and EEG.
 
@@ -32,7 +32,7 @@ We focus on **heart rate** (ECG) and **breathing**, two signals a simple chest s
 
 ## Method
 
-1. **Extraction** (`process.py`). For each trial: heart rate second by second from 3 s before to 10 s after onset (R-peak detection with NeuroKit2); breathing rate and amplitude, 5 s before vs during the video; skin conductance, pupil diameter and posterior EEG alpha power (8–12 Hz), 3 s before vs 1–10 s after onset.
+1. **Extraction** (`process.py`). For each trial: heart rate second by second from 3 s before to 10 s after onset. The ECG is high-pass filtered (0.5 Hz, Butterworth order 5) and notch-filtered at 50 Hz, R-peaks are detected with NeuroKit2, heart rate = 60 / RR interval, averaged in 1-s bins. A trial is kept if at least 95% of RR intervals lie in 300–2000 ms and heart rate stays in 40–180 bpm; breathing rate and amplitude, 5 s before vs during the video; skin conductance, pupil diameter and posterior EEG alpha power (8–12 Hz), 3 s before vs 1–10 s after onset.
 2. **Quality control** (`analysis.py`). Trials removed if beat quality < 95%, heart rate outside 40–180 bpm, breathing rate outside 4–40 /min, missing rating, or session with < 20 trials. The share kept does not depend on valence (91–93% at every level). Comparison signals have their own rules (clamped GSR, eye-tracking validity, EEG broadband artefacts) and never remove heart-rate trials.
 3. **Main measure**: heart-rate change = mean of seconds 1–10 after onset minus the 3 s before onset.
 4. **Each participant is compared with himself**: outcomes are centred (or standardised) inside each participant.
@@ -118,9 +118,11 @@ All signals stay close to chance; combining five signals barely helps. The video
 
 ## Interpretation
 
-After every video the heart slows: the classic orienting account of attentive intake (Graham & Clifton, 1966), although the exact link to the orienting reflex has been debated. The deceleration is deeper for unpleasant and for activating videos. This fits the **defense cascade** and **motivated attention** (Lang, Bradley & Cuthbert, 1997): content that is threatening or intense captures more attention; a seated viewer who cannot act stays in a freezing-like phase, an attentive immobility with parasympathetic dominance and net cardiac deceleration (Roelofs, 2017). Bradley et al. (2001) found the deepest deceleration for unpleasant, highly arousing pictures; we find the same pattern with 10-second videos. The drop in EEG alpha for activating videos points the same way: more attention.
+After every video the heart slows: the classic orienting account of attentive intake (Graham & Clifton, 1966), although the exact link to the orienting reflex has been debated. The deceleration is deeper for unpleasant and for activating videos. This fits the **defense cascade** and **motivated attention** (Lang, Bradley & Cuthbert, 1997): content that is threatening or intense captures more attention; a seated viewer who cannot act stays in a freezing-like phase, an attentive immobility with parasympathetic dominance and net cardiac deceleration (Roelofs, 2017). Bradley et al. (2001) found the deepest deceleration for unpleasant, highly arousing pictures; we find the same pattern with 10-second videos. Film studies agree: surgery or accident clips slow the heart (Palomba et al., 2000; Hagenaars et al., 2014), whereas longer threat films can speed it up (Palomba et al., 2000). In our clips, fear (−2.1 bpm), disgust (−2.0) and anger (−1.9) give the deepest decelerations, neutral clips the smallest (−0.8). The drop in EEG alpha for activating videos points the same way: more attention.
 
 **What heart rate alone cannot tell:** a slower heart can come from more vagal braking or from less sympathetic drive (for disgust, sympathetic withdrawal has been proposed). Fear is often associated with heart-rate increase in longer films and imagery (Kreibig, 2010); our short clips behave like the picture-viewing paradigm. Breathing is regulated in the brainstem but strongly modulated by emotional centres such as the amygdala (Homma & Masaoka, 2008); it follows arousal, as in film-clip studies (Gomez et al., 2005).
+
+**Heart and breathing part ways:** with higher arousal the heart slows more while breathing slows less. Cardiac deceleration reflects vagal braking for attention, whereas respiration follows the response demands of the situation (Boiten et al., 1994): freezing is an attentive pause that prepares action (Roelofs, 2017).
 
 **Why one person cannot be read:** in the taxonomy of Cacioppo & Tassinary (1990), reading a mental state from the body needs a one-to-one relation (a *marker*). Here the relation is many-to-many: unpleasant content, intense content, attention and breathing all slow the heart, and one emotion moves several signals. Cardiac deceleration is an *outcome*: it reliably follows unpleasant content in this context, but cannot reveal the emotion on its own. This explains the near-chance prediction, and why knowing the video (the context) predicts so well.
 
@@ -169,12 +171,15 @@ The code was written with the help of an AI assistant (Claude). The research que
 ## References
 
 - Cacioppo, J. T., & Tassinary, L. G. (1990). Inferring psychological significance from physiological signals. *American Psychologist*, 45(1), 16–28.
+- Boiten, F. A., Frijda, N. H., & Wientjes, C. J. E. (1994). Emotions and respiratory patterns: Review and critical analysis. *International Journal of Psychophysiology*, 17(2), 103–128.
 - Bradley, M. M., Codispoti, M., Cuthbert, B. N., & Lang, P. J. (2001). Emotion and motivation I: Defensive and appetitive reactions in picture processing. *Emotion*, 1(3), 276–298.
 - Gomez, P., Zimmermann, P., Guttormsen-Schär, S., & Danuser, B. (2005). Respiratory responses associated with affective processing of film stimuli. *Biological Psychology*, 68(3), 223–235.
 - Graham, F. K., & Clifton, R. K. (1966). Heart-rate change as a component of the orienting response. *Psychological Bulletin*, 65(5), 305–320.
+- Hagenaars, M. A., Roelofs, K., & Stins, J. F. (2014). Human freezing in response to affective films. *Anxiety, Stress, & Coping*, 27(1), 27–37.
 - Homma, I., & Masaoka, Y. (2008). Breathing rhythms and emotions. *Experimental Physiology*, 93(9), 1011–1021.
 - Kreibig, S. D. (2010). Autonomic nervous system activity in emotion: A review. *Biological Psychology*, 84(3), 394–421.
 - Lang, P. J., Greenwald, M. K., Bradley, M. M., & Hamm, A. O. (1993). Looking at pictures: Affective, facial, visceral, and behavioral reactions. *Psychophysiology*, 30(3), 261–273.
 - Lang, P. J., Bradley, M. M., & Cuthbert, B. N. (1997). Motivated attention: Affect, activation, and action. In *Attention and orienting* (pp. 97–135). Erlbaum.
 - Makowski, D. et al. (2021). NeuroKit2: A Python toolbox for neurophysiological signal processing. *Behavior Research Methods*, 53, 1689–1696.
+- Palomba, D., Sarlo, M., Angrilli, A., Mini, A., & Stegagno, L. (2000). Cardiac responses associated with affective processing of unpleasant film stimuli. *International Journal of Psychophysiology*, 36(1), 45–57.
 - Roelofs, K. (2017). Freeze for action: neurobiological mechanisms in animal and human freezing. *Phil. Trans. R. Soc. B*, 372, 20160206.
