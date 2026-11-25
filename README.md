@@ -15,7 +15,7 @@ After each 10-second video, participants rated two things:
 We focus on **heart rate** (ECG) and **breathing**, two signals a simple chest strap can record, and briefly compare them with skin conductance, pupil diameter and EEG.
 
 **Short answer: yes, it does.**
-- Unpleasant videos slow the heart **1.1 bpm more** than calm videos (95% CI 0.9–1.3, p < 0.001; 337 participants, 27,204 trials).
+- Unpleasant videos slow the heart **1.1 bpm more** than calm videos (95% CI 0.9–1.3, p < 0.001; 337 participants, 27,204 trials): small in bpm, but a drop twice as deep (−2.0 vs −1.0 bpm).
 - The effect lies in the **content of the videos**: each point lost on a video's mean valence brings an extra drop of **0.089 bpm** (p = 0.0004). Intense, **activating** videos deepen the slowdown as well (p = 0.004).
 - **Within a video**, a viewer who finds it harsher than others does **not** show a slower heart (p = 0.36).
 - The effect starts **2 seconds** after onset and is unchanged when breathing is controlled.
@@ -28,7 +28,7 @@ We focus on **heart rate** (ECG) and **breathing**, two signals a simple chest s
 - 355 participants, 1 to 3 sessions each; about 50 videos per session, drawn from **252 videos** in 12 balanced emotion categories; each video was seen by about 117 people.
 - Main signals: **ECG** and **respiration belt** (1 kHz). Comparison signals: **skin conductance** (GSR, µS), **pupil diameter** (mm, both eyes), **posterior EEG** (O1, O2, POz, PO3, PO4, PO7, PO8).
 - Ratings: valence and arousal given by the participant after each video (session metadata).
-- After quality control: **27,204 trials, 337 participants, 559 sessions** (from 29,474 extracted trials; every exclusion is counted in `results/summary.json`).
+- After quality control: **27,204 trials, 337 participants, 559 sessions** (from 29,474 extracted trials; every exclusion is counted in `results/summary.json`). 18 of the 355 recorded participants had no usable session, mostly because the breathing belt or the ECG was unusable.
 
 ## Method
 
@@ -46,7 +46,7 @@ We focus on **heart rate** (ECG) and **breathing**, two signals a simple chest s
 
 ![heart rate curve](results/fig1_heart_rate_curve.png)
 
-After every video, heart rate drops by 1.5–3 bpm. Unpleasant videos (fear, disgust, anger) slow the heart by **an extra 1.08 bpm compared with calm videos** (95% CI 0.86–1.29, p < 0.001) and 0.72 bpm more than pleasant activating videos (0.50–0.94, p < 0.001). In effect-size terms (unpleasant vs calm), Cohen's d was 0.20 for a single trial (small: about 1 bpm against a trial-to-trial spread of 5 bpm) but 0.54 for a participant's average over many videos (medium). The effect is small in one trial and clear once several trials are averaged.
+After every video, heart rate drops by 1.5–3 bpm. Unpleasant videos (fear, disgust, anger) slow the heart by **an extra 1.08 bpm compared with calm videos** (a drop twice as deep: −2.0 vs −1.0 bpm) (95% CI 0.86–1.29, p < 0.001) and 0.72 bpm more than pleasant activating videos (0.50–0.94, p < 0.001). In effect-size terms (unpleasant vs calm), Cohen's d was 0.20 for a single trial (small: about 1 bpm against a trial-to-trial spread of 5 bpm) but 0.54 for a participant's average over many videos (medium). The effect is small in one trial and clear once several trials are averaged.
 
 ### 2. The more unpleasant the video, the slower the heart
 
