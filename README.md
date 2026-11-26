@@ -2,6 +2,12 @@
 
 **Neuro-AI Hackathon 2026 · Team 01 (Multimodal AI) · Vivien Strudel**
 
+## Deliverables
+
+- Short paper: [`submission/Team01_short_paper.pdf`](submission/Team01_short_paper.pdf)
+- Slides: [`submission/Team01_slides.pdf`](submission/Team01_slides.pdf)
+- Code: `process.py` (extraction on HABS), `analysis.py` (statistics and figures); results in `results/`
+
 ## The question
 
 After each 10-second video, participants rated two things:
@@ -166,7 +172,7 @@ python analysis.py trials.csv results/
 
 ## Use of AI tools
 
-The code was written with the help of an AI assistant (Claude). The research question, the physiological interpretation and all choices were reviewed and are owned by the author.
+An AI assistant (Claude) wrote the code and helped draft the text of the paper and the slides. The research question, the choice of signals, the physiological interpretation (freezing, brake vs accelerator, outcome vs marker) and the next steps (PEP and RSA) come from the author, a strength and conditioning coach and Master's student in sport sciences, together with feedback from the referent and the mentor.
 
 ## References
 
